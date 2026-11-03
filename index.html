@@ -70,9 +70,9 @@
         .mobile-menu-toggle.is-open path:nth-child(2) { opacity: 0; transform: scaleX(0.2); }
         .mobile-menu-toggle.is-open path:last-child { transform: translateY(-6px) rotate(-45deg); }
         .mobile-menu-backdrop { position: fixed; inset: 0; background: rgba(9, 38, 29, 0.32); z-index: 3000; }
-        .mobile-menu-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(74vw, 290px); padding: 22px 18px; background: #fff; box-shadow: -14px 0 35px rgba(15, 23, 42, 0.16); transform: translateX(100%); transition: transform 0.24s ease; z-index: 3001; }
+        .mobile-menu-drawer { position: fixed; top: 0; right: 0; bottom: calc(76px + env(safe-area-inset-bottom)); width: min(86vw, 340px); height: auto; max-height: calc(100dvh - 76px - env(safe-area-inset-bottom)); padding: 22px 18px 16px; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; background: #fff; box-shadow: -14px 0 35px rgba(15, 23, 42, 0.16); transform: translateX(100%); transition: transform 0.24s ease; z-index: 3001; }
         .mobile-menu-backdrop.show { display: block; }
-        .mobile-menu-drawer.show { display: block; transform: translateX(0); }
+        .mobile-menu-drawer.show { display: flex; flex-direction: column; overflow: hidden; transform: translateX(0); }
         .navbar > * { flex-shrink: 0; }
         .navbar > .search-box { flex-shrink: 1; }
         .logo { position: relative; display: inline-flex; align-items: center; flex: 0 0 auto; font-family: Georgia, 'Times New Roman', serif !important; font-size: 30px; font-weight: 900; color: #087f5b; cursor: pointer; white-space: nowrap; letter-spacing: -0.045em; text-shadow: 0 2px 10px rgba(8,127,91,0.12); transition: transform 0.2s ease, filter 0.2s ease; }
@@ -385,7 +385,13 @@
         .rating-bar-track { height: 10px; overflow: hidden; border-radius: 999px; background: #dfeae5; }
         .rating-bar-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #f5b82e, #f18a1a); transition: width .35s ease; }
         .rating-row-count { color: #526660; text-align: right; }
-        .review-cards { display: flex; width: 100%; max-width: 760px; gap: 14px; margin: 16px auto 0; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 2px 2px 10px; touch-action: pan-x pan-y; cursor: grab; }
+        .review-carousel-row { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 850px; margin: 16px auto 0; }
+        .review-carousel-arrow { display: grid; flex: 0 0 38px; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid #cfe1d8; border-radius: 50%; background: #fff; color: #087f5b; box-shadow: 0 4px 12px rgba(15, 55, 43, .1); cursor: pointer; transition: background-color .18s ease, box-shadow .18s ease, color .18s ease; }
+        .review-carousel-arrow:hover { background: #edfaf5; color: #075f48; box-shadow: 0 6px 16px rgba(15, 55, 43, .16); }
+        .review-carousel-arrow:focus-visible { outline: 3px solid #79e3bd; outline-offset: 3px; }
+        .review-carousel-arrow[hidden] { display: none; }
+        .review-carousel-arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+        .review-cards { display: flex; flex: 1 1 auto; width: min(100%, 760px); min-width: 0; max-width: 760px; gap: 14px; margin: 0 auto; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 2px 2px 10px; touch-action: pan-x pan-y; cursor: grab; }
         .review-cards::-webkit-scrollbar { display: none; }
         .review-cards.is-dragging { cursor: grabbing; user-select: none; }
         .review-card { position: relative; display: flex; flex: 0 0 100%; min-width: 0; flex-direction: column; overflow: hidden; padding: 10px 12px 9px; border: 1px solid #dce9e3; border-radius: 14px; background: linear-gradient(145deg, #fff 0%, #fbfdfc 62%, #f6faf8 100%); box-shadow: 0 7px 20px rgba(15, 55, 43, .075), inset 0 1px 0 rgba(255,255,255,.95); scroll-snap-align: start; transition: transform .2s ease, box-shadow .2s ease; }
@@ -422,6 +428,8 @@
         .all-reviews-list .review-card { width: min(100%, 560px); justify-self: center; }
         .all-reviews-list .review-card-comment { display: block; width: fit-content; max-width: 100%; overflow: visible; }
         .review-cards.review-cards-empty { display: block; overflow: visible; }
+        .review-carousel-row:has(.review-cards-empty) { display: block; }
+        .review-carousel-row:has(.review-cards-empty) .review-carousel-arrow { display: none; }
         @media (max-width: 480px) {
             .review-section-heading { font-size: 17px; line-height: 1.4; }
             .all-reviews-button { width: auto; }
@@ -648,26 +656,61 @@
         .btn-order:hover::after { transform: translateX(3px); }
         .btn-order:active { transform: translateY(0); box-shadow: 0 5px 10px rgba(6,123,89,0.2); }
 
-        /* Floating WhatsApp Widget Styles with Pre-filled Popup Menu */
-        .whatsapp-float-container { position: fixed; top: auto; left: auto; right: 20px; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 9999; display: flex; align-items: center; gap: 10px; }
-        
-        /* WhatsApp Service Options Menu Box */
+        /* Floating contact widget */
+        .whatsapp-float-container { position: fixed; top: auto; left: auto; right: 20px; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 9999; width: 58px; height: 58px; }
+        .contact-actions { position: absolute; right: 4px; bottom: calc(100% + 14px); display: flex; flex-direction: column; align-items: flex-end; gap: 10px; visibility: hidden; pointer-events: none; }
+        .whatsapp-float-container.is-left-aligned .contact-actions { right: auto; left: 4px; align-items: flex-start; }
+        .whatsapp-float-container.is-top-aligned .contact-actions { top: calc(100% + 14px); bottom: auto; }
+        .whatsapp-float-container.is-open .contact-actions, .whatsapp-float-container.is-closing .contact-actions { visibility: visible; }
+        .whatsapp-float-container.is-open .contact-actions { pointer-events: auto; }
+        .contact-action { display: flex; align-items: center; gap: 10px; padding: 0; border: 0; background: transparent; color: #172033; font: inherit; text-decoration: none; cursor: pointer; opacity: 0; transform: perspective(500px) translateY(-30px) rotateX(-24deg) scale(0.72); transform-origin: right center; }
+        .whatsapp-float-container.is-left-aligned .contact-action { transform-origin: left center; }
+        .whatsapp-float-container.is-open .contact-action { animation: contact-action-bounce-in 1.1s both; }
+        .whatsapp-float-container.is-open .contact-action:nth-child(1) { animation-delay: 0.08s; }
+        .whatsapp-float-container.is-open .contact-action:nth-child(2) { animation-delay: 0.38s; }
+        .whatsapp-float-container.is-open .contact-action:nth-child(3) { animation-delay: 0.68s; }
+        .whatsapp-float-container.is-closing .contact-actions { pointer-events: none; }
+        .whatsapp-float-container.is-closing .contact-action { animation: contact-action-bounce-out 0.85s both; }
+        .whatsapp-float-container.is-closing .contact-action:nth-child(1) { animation-delay: 0.56s; }
+        .whatsapp-float-container.is-closing .contact-action:nth-child(2) { animation-delay: 0.28s; }
+        .whatsapp-float-container.is-closing .contact-action:nth-child(3) { animation-delay: 0s; }
+        @keyframes contact-action-bounce-in {
+            0% { opacity: 0; transform: perspective(500px) translateY(-26px) rotateX(-20deg) scale(0.8); }
+            48% { opacity: 1; transform: perspective(500px) translateY(5px) rotateX(3deg) scale(1.04); }
+            68% { transform: perspective(500px) translateY(-3px) rotateX(-1deg) scale(0.985); }
+            84% { transform: perspective(500px) translateY(1px) rotateX(0.5deg) scale(1.01); }
+            100% { opacity: 1; transform: perspective(500px) translateY(0) rotateX(0) scale(1); }
+        }
+        @keyframes contact-action-bounce-out {
+            0% { opacity: 1; transform: perspective(500px) translateY(0) rotateX(0) scale(1); }
+            34% { opacity: 1; transform: perspective(500px) translateY(-5px) rotateX(-3deg) scale(1.03); }
+            100% { opacity: 0; transform: perspective(500px) translateY(24px) rotateX(18deg) scale(0.78); }
+        }
+        .contact-action-label { padding: 8px 12px; border: 1px solid rgba(15, 23, 42, 0.06); border-radius: 999px; background: #fff; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14); font-size: 13px; font-weight: 700; white-space: nowrap; }
+        .contact-action-icon { display: grid; place-items: center; width: 50px; height: 50px; border: 2px solid #fff; border-radius: 50%; color: #fff; box-shadow: 0 7px 18px rgba(15, 23, 42, 0.2); }
+        .contact-action:focus-visible { outline: none; }
+        .contact-action:focus-visible .contact-action-label { outline: 3px solid #a78bfa; outline-offset: 2px; }
+        .contact-action-icon svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .contact-action-messenger .contact-action-icon { background: #0866ff; }
+        .contact-action-whatsapp .contact-action-icon { background: #16a34a; }
+        .contact-action-call .contact-action-icon { background: #6d28d9; }
+        .whatsapp-icon-btn { position: relative; z-index: 1; width: 58px; height: 58px; padding: 0; border: 0; background: linear-gradient(145deg, #8b5cf6, #6d28d9); border-radius: 50%; display: grid; place-items: center; box-shadow: 0 8px 22px rgba(109, 40, 217, 0.38); cursor: grab; touch-action: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+        .whatsapp-icon-btn:active { cursor: grabbing; }
+        .whatsapp-icon-btn:focus-visible { outline: 3px solid #c4b5fd; outline-offset: 5px; }
+        .whatsapp-icon-btn svg { position: absolute; width: 27px; height: 27px; fill: none; stroke: white; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: opacity 0.2s ease, transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .whatsapp-icon-btn .close-icon { opacity: 0; transform: rotate(-90deg) scale(0.65); }
+        .whatsapp-float-container.is-open .whatsapp-icon-btn .chat-icon { opacity: 0; transform: rotate(90deg) scale(0.65); }
+        .whatsapp-float-container.is-open .whatsapp-icon-btn .close-icon { opacity: 1; transform: rotate(0) scale(1); }
+
+        /* Existing WhatsApp service options */
         .whatsapp-menu-box { display: none; position: absolute; bottom: 70px; right: 0; background: #ffffff; width: min(300px, calc(100vw - 28px)); max-height: min(78vh, 520px); overflow-y: auto; overscroll-behavior: contain; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); padding: 12px; z-index: 10000; border: 1px solid #dcdcdc; text-align: left; }
+        .whatsapp-float-container.is-left-aligned .whatsapp-menu-box { right: auto; left: 0; }
+        .whatsapp-float-container.is-top-aligned .whatsapp-menu-box { top: calc(100% + 14px); bottom: auto; }
         .whatsapp-menu-header { font-size: 13px; font-weight: bold; color: #008060; margin-bottom: 8px; border-bottom: 1px solid #eee; padding-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
         .whatsapp-menu-close { display: grid; place-items: center; width: 28px; height: 28px; flex: 0 0 28px; border: 1px solid #f0d7d5; border-radius: 50%; background: #fff7f6; color: #b42318; cursor: pointer; font-size: 17px; line-height: 1; }
         .whatsapp-menu-item { width: 100%; background: #f9f9f9; padding: 9px 10px; margin: 5px 0; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; color: #333; border: 1px solid #e5e5e5; transition: 0.2s; display: flex; justify-content: space-between; align-items: center; text-align: left; }
         .whatsapp-menu-item:hover { background: #eef9f5; border-color: #008060; color: #008060; }
         .whatsapp-menu-item span { color: #25d366; font-size: 14px; }
-
-        .whatsapp-chat-bubble { position: relative; background: #ffffff; color: #174236; padding: 9px 14px; border-radius: 18px; box-shadow: 0 7px 20px rgba(15, 55, 43, 0.16); font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px; border: 1px solid rgba(8,127,91,0.15); white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; transform: translateX(12px) scale(0.94); transform-origin: right center; transition: opacity 0.2s ease, transform 0.24s ease, visibility 0.2s; }
-        .whatsapp-chat-bubble::after { content: ''; position: absolute; right: -5px; top: calc(50% - 5px); width: 9px; height: 9px; background: #fff; border-top: 1px solid rgba(8,127,91,0.15); border-right: 1px solid rgba(8,127,91,0.15); transform: rotate(45deg); }
-        .whatsapp-float-container.is-chat-prompt-visible .whatsapp-chat-bubble { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(0) scale(1); animation: whatsapp-bubble-enter 0.32s ease-out both; }
-        @keyframes whatsapp-bubble-enter { from { opacity: 0; transform: translateX(16px) scale(0.92); } to { opacity: 1; transform: translateX(0) scale(1); } }
-        .whatsapp-chat-bubble:hover { background: #f0faf5; }
-        .whatsapp-icon-btn { width: 50px; height: 50px; padding: 0; border: 0; background: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(37,211,102,0.4); cursor: grab; touch-action: none; transition: transform 0.3s; }
-        .whatsapp-icon-btn:active { cursor: grabbing; }
-        .whatsapp-icon-btn:hover { transform: scale(1.1); }
-        .whatsapp-icon-btn svg { width: 28px; height: 28px; fill: white; }
 
         .page-scroll-control {
             position: fixed;
@@ -817,14 +860,29 @@
             .mobile-search-row .search-box button svg { width: 19px; height: 19px; }
             .mobile-menu-backdrop { position: fixed; inset: 0; background: rgba(9, 38, 29, 0.32); z-index: 3000; }
             .mobile-menu-backdrop.show { display: block; }
-            .mobile-menu-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(74vw, 290px); padding: 22px 18px; background: #fff; box-shadow: -14px 0 35px rgba(15, 23, 42, 0.16); transform: translateX(100%); transition: transform 0.24s ease; z-index: 3001; }
-            .mobile-menu-drawer.show { display: block; transform: translateX(0); }
+            .mobile-menu-drawer { position: fixed; top: 0; right: 0; bottom: calc(76px + env(safe-area-inset-bottom)); width: min(86vw, 340px); height: auto; max-height: calc(100dvh - 76px - env(safe-area-inset-bottom)); padding: 22px 18px 16px; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; background: #fff; box-shadow: -14px 0 35px rgba(15, 23, 42, 0.16); transform: translateX(100%); transition: transform 0.24s ease; z-index: 3001; }
+            .mobile-menu-drawer.show { display: flex; flex-direction: column; overflow: hidden; transform: translateX(0); }
             .mobile-menu-drawer header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; color: #064f3d; font-weight: 900; }
             .mobile-menu-brand { position: relative; display: inline-flex; padding-bottom: 5px; font-family: Georgia, 'Times New Roman', serif !important; font-size: 25px; font-weight: 900; letter-spacing: -0.045em; color: #087f5b; text-shadow: 0 2px 10px rgba(8,127,91,0.12); }
             .mobile-menu-brand::after { content: ''; position: absolute; left: 1px; bottom: 0; width: 30px; height: 3px; border-radius: 999px; background: linear-gradient(90deg, #0b9f76, #d9534f); }
             .mobile-menu-brand span { color: #d9534f; }
-            .mobile-menu-close { border: 0; background: transparent; color: #52736a; font-size: 24px; cursor: pointer; }
+            .mobile-menu-close { display: grid; flex: 0 0 38px; width: 38px; height: 38px; place-items: center; border: 1px solid rgba(217, 83, 79, 0.22); border-radius: 12px; background: #fff4f3; color: #d93025; font-size: 32px; font-weight: 900; line-height: 1; cursor: pointer; }
             .mobile-menu-link { display: flex; align-items: center; width: 100%; padding: 13px 12px; margin-top: 6px; border: 1px solid #e2eee9; border-radius: 11px; background: #f7fcfa; color: #16493b; text-decoration: none; font-weight: 800; cursor: pointer; }
+            .mobile-service-menu { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; margin-top: 16px; }
+            .mobile-service-menu-title { margin: 0 0 9px; color: #54736a; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+            .mobile-service-search { display: flex; justify-content: flex-end; margin: 0 0 8px; }
+            .mobile-service-search-toggle { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid #dcebe5; border-radius: 12px; background: linear-gradient(135deg, #fff, #f3faf6); color: #087f5b; box-shadow: 0 4px 12px rgba(15, 95, 73, 0.08); cursor: pointer; }
+            .mobile-service-search-toggle svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+            .mobile-service-search-input { width: 100%; min-height: 42px; margin: 0 0 9px; padding: 9px 12px; border: 1px solid #cfe5db; border-radius: 11px; outline: none; background: #fbfefc; color: #16493b; font: inherit; font-size: 13px; }
+            .mobile-service-search-input:focus { border-color: #0b9f76; box-shadow: 0 0 0 3px rgba(11, 159, 118, 0.12); }
+            .mobile-service-list { display: grid; flex: 1 1 auto; align-content: start; gap: 8px; min-height: 0; margin: 0; padding: 0 2px 8px 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; list-style: none; }
+            .mobile-service-list button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 8px 10px; border: 1px solid #e3eee9; border-radius: 13px; background: linear-gradient(135deg, #fff, #f5fbf8); box-shadow: 0 5px 13px rgba(15, 95, 73, 0.07); color: #16493b; text-align: left; font: inherit; font-size: 13px; font-weight: 750; cursor: pointer; transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease; }
+            .mobile-service-list button:hover, .mobile-service-list button:focus-visible { border-color: rgba(8, 127, 91, 0.38); background: #f0faf5; box-shadow: 0 7px 16px rgba(15, 95, 73, 0.12); outline: none; }
+            .mobile-service-number { display: grid; flex: 0 0 27px; width: 27px; height: 27px; place-items: center; border-radius: 9px; background: linear-gradient(135deg, #e8f8f1, #d8f1e7); color: #087f5b; font-size: 11px; font-weight: 900; }
+            .mobile-service-name { flex: 1; }
+            .mobile-service-arrow { color: #0b9f76; font-size: 20px; line-height: 1; }
+            .mobile-menu-footer { flex: 0 0 auto; padding-top: 10px; border-top: 1px solid #e6f0ec; background: #fff; }
+            .mobile-menu-footer .mobile-menu-link { margin-top: 6px; }
             .mobile-menu-link.login-link { border-color: rgba(8,127,91,0.22); background: linear-gradient(135deg, #effcf7, #eaf8f2); color: #087f5b; }
             .mobile-menu-logout {
                 border: 1px solid rgba(209, 45, 45, 0.12);
@@ -1151,9 +1209,22 @@
     <aside id="mobileMenuDrawer" class="mobile-menu-drawer" aria-label="মোবাইল মেনু" aria-hidden="true">
         <header><div class="mobile-menu-brand">Sheba<span>Now</span></div><button type="button" id="mobileMenuClose" class="mobile-menu-close" aria-label="মেনু বন্ধ করুন">&times;</button></header>
         <a href="#servicesSection" id="mobileAllServices" class="mobile-menu-link">সব সেবা</a>
-        <button type="button" id="mobileMyOrders" class="mobile-menu-link">আমার বুকিং</button>
-        <button type="button" id="mobileLoginBtn" class="mobile-menu-link login-link"><svg class="nav-control-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.8-3.2 3.2-5 7-5s6.2 1.8 7 5"></path></svg><span>লগইন</span></button>
-        <button type="button" id="mobileLogoutBtn" class="mobile-menu-link mobile-menu-logout"><span id="mobileLogoutLabel" class="bn-item">লগ আউট</span></button>
+        <section class="mobile-service-menu" aria-labelledby="mobileServiceMenuTitle">
+            <h2 class="mobile-service-menu-title" id="mobileServiceMenuTitle">সেবা বুক করুন</h2>
+            <div class="mobile-service-search">
+                <button type="button" id="mobileServiceSearchToggle" class="mobile-service-search-toggle" aria-label="সার্ভিস খুঁজুন" aria-controls="mobileServiceSearchInput" aria-expanded="false" title="সার্ভিস খুঁজুন">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+                </button>
+            </div>
+            <input id="mobileServiceSearchInput" class="mobile-service-search-input" type="search" placeholder="সার্ভিসের নাম বা নম্বর লিখুন" aria-label="সার্ভিসের নাম বা নম্বর দিয়ে খুঁজুন" hidden>
+            <ol id="mobileServiceList" class="mobile-service-list"></ol>
+            <p id="mobileServiceNoResults" class="mobile-service-menu-title" role="status" hidden>কোনো সার্ভিস পাওয়া যায়নি</p>
+        </section>
+        <footer class="mobile-menu-footer">
+            <button type="button" id="mobileMyOrders" class="mobile-menu-link">আমার বুকিং</button>
+            <button type="button" id="mobileLoginBtn" class="mobile-menu-link login-link"><svg class="nav-control-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.8-3.2 3.2-5 7-5s6.2 1.8 7 5"></path></svg><span>লগইন</span></button>
+            <button type="button" id="mobileLogoutBtn" class="mobile-menu-link mobile-menu-logout"><span id="mobileLogoutLabel" class="bn-item">লগ আউট</span></button>
+        </footer>
     </aside>
     <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Mobile navigation">
         <button type="button" id="mobileBottomHome" class="mobile-bottom-nav-item is-active" aria-label="Home">
@@ -1438,7 +1509,15 @@
                     <div id="ratingBreakdown"></div>
                 </div>
             </div>
-            <div class="review-cards" id="reviewCards" role="region" aria-roledescription="carousel" aria-label="গ্রাহকদের রিভিউ" aria-live="polite"></div>
+            <div class="review-carousel-row">
+                <button type="button" class="review-carousel-arrow" id="reviewPrev" aria-label="আগের রিভিউ" title="আগের রিভিউ">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+                </button>
+                <div class="review-cards" id="reviewCards" role="region" aria-roledescription="carousel" aria-label="গ্রাহকদের রিভিউ" aria-live="polite"></div>
+                <button type="button" class="review-carousel-arrow" id="reviewNext" aria-label="পরের রিভিউ" title="পরের রিভিউ">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                </button>
+            </div>
             <div class="review-pagination" id="reviewPagination" role="group" aria-label="রিভিউ স্লাইড নির্বাচন" hidden></div>
             <div class="review-actions">
                 <button type="button" class="all-reviews-button" id="allReviewsButton" aria-haspopup="dialog">সব রিভিউ দেখুন</button>
@@ -1453,9 +1532,23 @@
         </dialog>
     </div>
 
-    <!-- Floating WhatsApp Widget with Pre-filled Service Options Menu -->
+    <!-- Floating contact widget -->
     <div class="whatsapp-float-container">
         <div class="wa-status-tooltip" id="waStatusTooltip">Off today, Open tomorrow (8:00 AM - 10:00 PM)</div>
+        <div class="contact-actions" id="contactActions" aria-hidden="true">
+            <a class="contact-action contact-action-messenger" href="https://m.me/104229631903620" target="_blank" rel="noopener noreferrer" aria-label="Facebook Messenger-এ যোগাযোগ করুন">
+                <span class="contact-action-label">Messenger</span>
+                <span class="contact-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2c-5.3 0-9.2 3.6-9.2 8.5 0 2.3.9 4.3 2.5 5.7L4.6 21l4.1-1.6c1 .3 2.1.5 3.3.5 5.3 0 9.2-3.6 9.2-8.3S17.3 3.2 12 3.2Z"></path><path d="m8 14 3-3 2 2 3-3"></path></svg></span>
+            </a>
+            <button type="button" class="contact-action contact-action-whatsapp" onclick="openWhatsAppServiceMenu(event)" aria-label="WhatsApp-এ যোগাযোগ করুন">
+                <span class="contact-action-label">WhatsApp</span>
+                <span class="contact-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3 20l1.2-4.9a8.2 8.2 0 1 1 16-3.4Z"></path><path d="M9 8.5c.3-.6.7-.5 1-.5.2 0 .4 0 .6.5l.8 1.8c.1.2.1.4 0 .6l-.6.7c-.2.2-.2.4-.1.6.4.8 1.1 1.5 1.9 1.9.2.1.4.1.6-.1l.7-.6c.2-.1.4-.2.6-.1l1.8.8c.4.2.5.4.5.6 0 .3-.2.8-.5 1-.4.4-1 .6-1.6.6-1.1 0-2.6-.6-4.2-2.1-1.4-1.3-2.2-2.9-2.3-4 0-.8.3-1.4.8-1.7Z"></path></svg></span>
+            </button>
+            <a class="contact-action contact-action-call" href="tel:+8801577707450" aria-label="01577-707450 নম্বরে কল করুন">
+                <span class="contact-action-label">কল করুন</span>
+                <span class="contact-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3.5h3l1.5 4-2 1.5a15 15 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 5 5.7 2 2 0 0 1 7 3.5Z"></path></svg></span>
+            </a>
+        </div>
         
         <!-- Home Service Pre-filled Options Menu Box -->
         <div class="whatsapp-menu-box" id="whatsappMenuBox" role="dialog" aria-modal="false" aria-labelledby="whatsappMenuTitle" aria-hidden="true">
@@ -1483,11 +1576,9 @@
             </button>
         </div>
 
-        <button type="button" class="whatsapp-chat-bubble" onclick="toggleWhatsAppMenu(event)" aria-label="Chat with us">
-            <span aria-hidden="true">👋</span><span id="whatsappChatLabel">Chat with us</span>
-        </button>
-        <button type="button" class="whatsapp-icon-btn" onclick="toggleWhatsAppMenu(event)" aria-label="Chat with us" title="Chat with us">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.2.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.173-1.29.173-1.414z"/></svg>
+        <button type="button" class="whatsapp-icon-btn" onclick="toggleContactActions(event)" aria-label="যোগাযোগের মাধ্যম খুলুন" aria-controls="contactActions" aria-expanded="false" title="যোগাযোগ করুন">
+            <svg class="chat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.1 8.1 0 0 1-8.2 8.1 8.5 8.5 0 0 1-3.8-.9L3 20l1.4-4.5a8 8 0 0 1-.8-3.5A8.1 8.1 0 0 1 12 4a8.1 8.1 0 0 1 8 7.5Z"></path><path d="M8 11h8M8 14h5"></path></svg>
+            <svg class="close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
         </button>
     </div>
 
@@ -2044,6 +2135,8 @@
         const allReviewsDialog = document.getElementById('allReviewsDialog');
         const reviewCards = document.getElementById('reviewCards');
         const reviewPagination = document.getElementById('reviewPagination');
+        const reviewPrev = document.getElementById('reviewPrev');
+        const reviewNext = document.getElementById('reviewNext');
         let reviewSlideIndex = 0;
         let reviewHoverPaused = false;
         let reviewTouchActive = false;
@@ -2069,6 +2162,8 @@
             const cards = reviewCards.querySelectorAll('.review-card');
             reviewPagination.replaceChildren();
             reviewPagination.hidden = cards.length <= 1;
+            reviewPrev.hidden = cards.length <= 1;
+            reviewNext.hidden = cards.length <= 1;
             cards.forEach((card, index) => {
                 const dot = document.createElement('button');
                 dot.type = 'button';
@@ -2089,10 +2184,25 @@
             reviewSlideIndex = 0;
         }
 
+        function navigateReviewSlide(direction) {
+            const cards = reviewCards.querySelectorAll('.review-card');
+            if (cards.length < 2) return;
+            pauseReviewAutoplayBriefly();
+            const nextIndex = (reviewSlideIndex + direction + cards.length) % cards.length;
+            const gap = parseFloat(getComputedStyle(reviewCards).gap) || 0;
+            setActiveReviewSlide(nextIndex);
+            reviewCards.scrollTo({
+                left: nextIndex * (cards[0].getBoundingClientRect().width + gap),
+                behavior: 'smooth'
+            });
+        }
+
         function pauseReviewAutoplayBriefly() {
             reviewTouchPausedUntil = Date.now() + 7000;
         }
 
+        reviewPrev.addEventListener('click', () => navigateReviewSlide(-1));
+        reviewNext.addEventListener('click', () => navigateReviewSlide(1));
         reviewCards.addEventListener('scroll', updateReviewPagination, { passive: true });
         reviewCards.addEventListener('pointerenter', (event) => {
             if (event.pointerType === 'mouse') reviewHoverPaused = true;
@@ -2878,48 +2988,85 @@
         loadDynamicBanner();
         window.applyServiceCardImages();
 
-        // Toggle Pre-filled Service Options Menu (Like your Screenshot)
+        // Toggle floating contact actions and the existing WhatsApp service menu.
         const whatsappWidget = document.querySelector(".whatsapp-float-container");
-        let isWhatsAppScrolling = false;
-        let whatsappScrollEndTimer;
-        let whatsappBubbleHideTimer;
-        let whatsappIdlePromptTimer;
+        const contactActions = document.getElementById("contactActions");
+        const contactButton = document.querySelector(".whatsapp-icon-btn");
+        let contactActionsTimer;
+        let contactActionsCloseTimer;
+        let dragStart = null;
+        let suppressClickUntil = 0;
 
-        function hideWhatsAppChatPrompt() {
-            clearTimeout(whatsappBubbleHideTimer);
-            whatsappWidget.classList.remove("is-chat-prompt-visible");
+        function closeContactActions() {
+            const wasOpen = whatsappWidget.classList.contains("is-open");
+            clearTimeout(contactActionsTimer);
+            clearTimeout(contactActionsCloseTimer);
+            if (wasOpen) {
+                whatsappWidget.classList.add("is-closing");
+                contactActionsCloseTimer = setTimeout(() => {
+                    whatsappWidget.classList.remove("is-closing");
+                }, 1450);
+            }
+            whatsappWidget.classList.remove("is-open");
+            contactActions.setAttribute("aria-hidden", "true");
+            contactButton.setAttribute("aria-expanded", "false");
+            contactButton.setAttribute("aria-label", "যোগাযোগের মাধ্যম খুলুন");
         }
 
-        function scheduleWhatsAppIdlePrompt(delay = 5000) {
-            clearTimeout(whatsappIdlePromptTimer);
-            if (isWhatsAppScrolling) return;
-            whatsappIdlePromptTimer = setTimeout(showWhatsAppChatPrompt, delay);
+        function updateContactActionPosition(left, top) {
+            const bounds = whatsappWidget.getBoundingClientRect();
+            const maxLeft = Math.max(8, window.innerWidth - bounds.width - 8);
+            const maxTop = Math.max(8, window.innerHeight - bounds.height - 8);
+            const nextLeft = Math.max(8, Math.min(maxLeft, left));
+            const nextTop = Math.max(8, Math.min(maxTop, top));
+
+            whatsappWidget.style.left = `${nextLeft}px`;
+            whatsappWidget.style.top = `${nextTop}px`;
+            whatsappWidget.style.right = "auto";
+            whatsappWidget.style.bottom = "auto";
+            whatsappWidget.classList.toggle("is-left-aligned", nextLeft + bounds.width / 2 < window.innerWidth / 2);
+            const menuHeight = contactActions.scrollHeight;
+            const spaceAbove = nextTop;
+            const spaceBelow = window.innerHeight - nextTop - bounds.height;
+            whatsappWidget.classList.toggle("is-top-aligned", spaceAbove < menuHeight + 14 && spaceBelow > spaceAbove);
         }
 
-        function showWhatsAppChatPrompt() {
-            if (isWhatsAppScrolling) return;
-            clearTimeout(whatsappIdlePromptTimer);
-            clearTimeout(whatsappBubbleHideTimer);
-            whatsappWidget.classList.add("is-chat-prompt-visible");
-            whatsappBubbleHideTimer = setTimeout(() => {
-                whatsappWidget.classList.remove("is-chat-prompt-visible");
-                scheduleWhatsAppIdlePrompt(2400);
-            }, 2600);
+        window.toggleContactActions = function(e) {
+            e.stopPropagation();
+            if (whatsappWidget.classList.contains("is-open")) {
+                closeContactActions();
+                return;
+            }
+
+            clearTimeout(contactActionsCloseTimer);
+            whatsappWidget.classList.remove("is-closing");
+            whatsappWidget.classList.add("is-open");
+            contactActions.setAttribute("aria-hidden", "false");
+            contactButton.setAttribute("aria-expanded", "true");
+            contactButton.setAttribute("aria-label", "যোগাযোগের মাধ্যম বন্ধ করুন");
+            const menuBox = document.getElementById("whatsappMenuBox");
+            menuBox.style.display = "none";
+            menuBox.setAttribute("aria-hidden", "true");
+            clearTimeout(contactActionsTimer);
+            contactActionsTimer = setTimeout(closeContactActions, 5000);
+        }
+
+        window.openWhatsAppServiceMenu = function(e) {
+            e.stopPropagation();
+            closeContactActions();
+            window.toggleWhatsAppMenu(e);
         }
 
         window.toggleWhatsAppMenu = function(e) {
             e.stopPropagation();
-            showWhatsAppChatPrompt();
             const menuBox = document.getElementById("whatsappMenuBox");
             const tooltip = document.getElementById("waStatusTooltip");
-            tooltip.style.display = "none"; // hide offline tooltip if open
+            if (tooltip) tooltip.style.display = "none";
 
             const isOpen = menuBox.style.display === "block";
             menuBox.style.display = isOpen ? "none" : "block";
             menuBox.setAttribute("aria-hidden", String(isOpen));
-            document.querySelectorAll(".whatsapp-chat-bubble, .whatsapp-icon-btn").forEach((button) => {
-                button.setAttribute("aria-expanded", String(!isOpen));
-            });
+            contactButton.setAttribute("aria-expanded", "false");
         }
 
         // Open WhatsApp with the selected pre-filled message.
@@ -2936,9 +3083,7 @@
                 menuBox.style.display = "none";
                 menuBox.setAttribute("aria-hidden", "true");
             }
-            document.querySelectorAll(".whatsapp-chat-bubble, .whatsapp-icon-btn").forEach((button) => {
-                button.setAttribute("aria-expanded", "false");
-            });
+            contactButton.setAttribute("aria-expanded", "false");
             if (!tooltip) return;
 
             tooltip.textContent = "WhatsApp-এ মেসেজ পাঠাতে Send চাপুন।";
@@ -2948,88 +3093,71 @@
             }, 5000);
         }
 
-        function initializeWhatsAppDrag() {
-            const widget = document.querySelector('.whatsapp-float-container');
-            const icon = document.querySelector('.whatsapp-icon-btn');
-            if (!widget || !icon) return;
-
-            widget.style.left = '';
-            widget.style.top = '';
-            widget.style.right = '';
-            widget.style.bottom = '';
-            localStorage.removeItem('shebaNowWhatsAppPosition');
-
-            let pointerStart = null;
-            let widgetStart = null;
-            let wasDragged = false;
-
-            icon.addEventListener('pointerdown', (event) => {
-                pointerStart = { x: event.clientX, y: event.clientY };
-                const bounds = widget.getBoundingClientRect();
-                widgetStart = { left: bounds.left, top: bounds.top };
-                wasDragged = false;
-                icon.setPointerCapture(event.pointerId);
-            });
-
-            icon.addEventListener('pointermove', (event) => {
-                if (!pointerStart || !widgetStart) return;
-                const deltaX = event.clientX - pointerStart.x;
-                const deltaY = event.clientY - pointerStart.y;
-                if (Math.abs(deltaX) < 5 && Math.abs(deltaY) < 5) return;
-
-                wasDragged = true;
-                const maxLeft = window.innerWidth - widget.offsetWidth;
-                const maxTop = window.innerHeight - widget.offsetHeight;
-                const left = Math.max(0, Math.min(maxLeft, widgetStart.left + deltaX));
-                const top = Math.max(0, Math.min(maxTop, widgetStart.top + deltaY));
-                widget.style.left = `${left}px`;
-                widget.style.top = `${top}px`;
-                widget.style.right = 'auto';
-                widget.style.bottom = 'auto';
-            });
-
-            icon.addEventListener('pointerup', () => {
-                pointerStart = null;
-                widgetStart = null;
-            });
-
-            icon.addEventListener('click', (event) => {
-                if (!wasDragged) return;
-                event.preventDefault();
-                event.stopImmediatePropagation();
-                wasDragged = false;
-            }, true);
-        }
-
-        initializeWhatsAppDrag();
-
-        window.addEventListener("scroll", () => {
-            isWhatsAppScrolling = true;
-            clearTimeout(whatsappScrollEndTimer);
-            clearTimeout(whatsappIdlePromptTimer);
-            hideWhatsAppChatPrompt();
-            whatsappScrollEndTimer = setTimeout(() => {
-                isWhatsAppScrolling = false;
-                scheduleWhatsAppIdlePrompt();
-            }, 700);
-        }, { passive: true });
-        document.querySelector(".whatsapp-icon-btn").addEventListener("pointerenter", showWhatsAppChatPrompt);
-        document.querySelector(".whatsapp-icon-btn").addEventListener("focus", showWhatsAppChatPrompt);
-        document.querySelector(".whatsapp-chat-bubble").addEventListener("focus", showWhatsAppChatPrompt);
-        scheduleWhatsAppIdlePrompt();
-
-        // Close menu when clicking outside
+        // Close menus when clicking outside or pressing Escape.
         window.addEventListener("click", () => {
             const menuBox = document.getElementById("whatsappMenuBox");
             if (menuBox) {
                 menuBox.style.display = "none";
                 menuBox.setAttribute("aria-hidden", "true");
             }
-            document.querySelectorAll(".whatsapp-chat-bubble, .whatsapp-icon-btn").forEach((button) => {
-                button.setAttribute("aria-expanded", "false");
-            });
+            closeContactActions();
+        });
+        document.addEventListener("keydown", (event) => {
+            if (event.key !== "Escape") return;
+            const menuBox = document.getElementById("whatsappMenuBox");
+            if (menuBox) {
+                menuBox.style.display = "none";
+                menuBox.setAttribute("aria-hidden", "true");
+            }
+            closeContactActions();
         });
 
+        contactActions.addEventListener("click", () => {
+            if (!whatsappWidget.classList.contains("is-open")) return;
+            clearTimeout(contactActionsTimer);
+            contactActionsTimer = setTimeout(closeContactActions, 5000);
+        });
+        contactButton.addEventListener("pointerdown", (event) => {
+            if (!event.isPrimary || event.button !== 0) return;
+            const bounds = whatsappWidget.getBoundingClientRect();
+            dragStart = {
+                pointerId: event.pointerId,
+                x: event.clientX,
+                y: event.clientY,
+                left: bounds.left,
+                top: bounds.top,
+                moved: false
+            };
+            contactButton.setPointerCapture(event.pointerId);
+        });
+        contactButton.addEventListener("pointermove", (event) => {
+            if (!dragStart || event.pointerId !== dragStart.pointerId) return;
+            const deltaX = event.clientX - dragStart.x;
+            const deltaY = event.clientY - dragStart.y;
+            if (!dragStart.moved && Math.hypot(deltaX, deltaY) < 6) return;
+            dragStart.moved = true;
+            updateContactActionPosition(dragStart.left + deltaX, dragStart.top + deltaY);
+        });
+        contactButton.addEventListener("pointerup", (event) => {
+            if (!dragStart || event.pointerId !== dragStart.pointerId) return;
+            if (dragStart.moved) suppressClickUntil = Date.now() + 500;
+            dragStart = null;
+        });
+        contactButton.addEventListener("pointercancel", () => {
+            dragStart = null;
+            suppressClickUntil = 0;
+        });
+        contactButton.addEventListener("click", (event) => {
+            if (Date.now() > suppressClickUntil) return;
+            suppressClickUntil = 0;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+        }, true);
+        window.addEventListener("resize", () => {
+            if (!whatsappWidget.style.left) return;
+            const bounds = whatsappWidget.getBoundingClientRect();
+            updateContactActionPosition(bounds.left, bounds.top);
+        });
         const locationContainer = document.getElementById("locationContainer");
         const locationPopup = document.getElementById("locationPopup");
         const closePopupBtn = document.getElementById("closePopupBtn");
@@ -3362,8 +3490,65 @@
         const mobileMenuDrawer = document.getElementById("mobileMenuDrawer");
         const mobileMenuBackdrop = document.getElementById("mobileMenuBackdrop");
         const mobileAllServices = document.getElementById("mobileAllServices");
+        const mobileServiceList = document.getElementById("mobileServiceList");
+        const mobileServiceSearchToggle = document.getElementById("mobileServiceSearchToggle");
+        const mobileServiceSearchInput = document.getElementById("mobileServiceSearchInput");
+        const mobileServiceNoResults = document.getElementById("mobileServiceNoResults");
         const mobileMyOrders = document.getElementById("mobileMyOrders");
         const mobileLoginBtn = document.getElementById("mobileLoginBtn");
+        document.querySelectorAll("#servicesGrid > .service-card").forEach((serviceCard, index) => {
+            const serviceName = serviceCard.querySelector("h3")?.textContent.trim();
+            if (!serviceName) return;
+
+            const listItem = document.createElement("li");
+            listItem.dataset.search = `${String(index + 1).padStart(2, "0")} ${index + 1} ${serviceName} ${serviceCard.dataset.name || ""}`.toLocaleLowerCase();
+            const serviceButton = document.createElement("button");
+            serviceButton.type = "button";
+            serviceButton.setAttribute("aria-label", `${index + 1}. ${serviceName} বুক করুন`);
+
+            const number = document.createElement("span");
+            number.className = "mobile-service-number";
+            number.setAttribute("aria-hidden", "true");
+            number.textContent = String(index + 1).padStart(2, "0");
+
+            const name = document.createElement("span");
+            name.className = "mobile-service-name";
+            name.textContent = serviceName;
+
+            const arrow = document.createElement("span");
+            arrow.className = "mobile-service-arrow";
+            arrow.setAttribute("aria-hidden", "true");
+            arrow.textContent = "›";
+
+            serviceButton.append(number, name, arrow);
+            serviceButton.addEventListener("click", () => {
+                closeMobileMenu();
+                serviceCard.click();
+            });
+            listItem.append(serviceButton);
+            mobileServiceList.append(listItem);
+        });
+        mobileServiceSearchToggle.addEventListener("click", () => {
+            const searchIsOpen = !mobileServiceSearchInput.hidden;
+            mobileServiceSearchInput.hidden = searchIsOpen;
+            mobileServiceSearchToggle.setAttribute("aria-expanded", String(!searchIsOpen));
+            if (searchIsOpen) {
+                mobileServiceSearchInput.value = "";
+                mobileServiceList.querySelectorAll("li").forEach((item) => { item.hidden = false; });
+                mobileServiceNoResults.hidden = true;
+            } else {
+                mobileServiceSearchInput.focus();
+            }
+        });
+        mobileServiceSearchInput.addEventListener("input", () => {
+            const query = mobileServiceSearchInput.value.trim().toLocaleLowerCase();
+            let visibleCount = 0;
+            mobileServiceList.querySelectorAll("li").forEach((item) => {
+                item.hidden = query !== "" && !item.dataset.search.includes(query);
+                if (!item.hidden) visibleCount++;
+            });
+            mobileServiceNoResults.hidden = visibleCount > 0;
+        });
         function closeMobileMenu() {
             mobileMenuDrawer.classList.remove("show");
             mobileMenuBackdrop.classList.remove("show");
