@@ -46,6 +46,14 @@
         .announcement-bar { position: relative; z-index: 101; overflow: hidden; overflow: clip; padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.18); background: linear-gradient(105deg, #063e32 0%, #087f5b 48%, #07513f 100%); color: #fff; box-shadow: 0 5px 18px rgba(4, 45, 34, 0.24); }
         .announcement-bar::before { position: absolute; top: 0; right: 0; left: 0; height: 2px; background: linear-gradient(90deg, transparent, #a8f0cf, #fff2bd, #a8f0cf, transparent); content: ""; opacity: 0.9; }
         .announcement-track { display: flex; width: max-content; animation: announcement-scroll 30s linear infinite; }
+        .offer-ticker { position: relative; overflow: hidden; overflow: clip; padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.18); background: linear-gradient(105deg, #063e32 0%, #087f5b 48%, #07513f 100%); color: #fff; box-shadow: 0 5px 18px rgba(4, 45, 34, 0.18); }
+        .offer-ticker[hidden] { display: none !important; }
+        .offer-ticker::before { position: absolute; top: 0; right: 0; left: 0; height: 2px; background: linear-gradient(90deg, transparent, #a8f0cf, #fff2bd, #a8f0cf, transparent); content: ""; opacity: 0.9; }
+        .offer-ticker-track { display: flex; width: max-content; animation: announcement-scroll 30s linear infinite; }
+        .offer-ticker-message { display: block; flex: 0 0 auto; padding: 0 42px; color: #fff; font-size: 14px; font-weight: 700; line-height: 1.65; white-space: nowrap; }
+        .offer-ticker-copy { background: linear-gradient(90deg, #fff2bd 0%, #f7d77f 48%, #ffe9a3 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 1px 5px rgba(255, 213, 112, 0.22)); font-weight: 800; }
+        .offer-ticker:hover .offer-ticker-track,
+        .offer-ticker:focus-within .offer-ticker-track { animation-play-state: paused; }
         .announcement-message { display: flex; flex: 0 0 auto; align-items: center; gap: 10px; padding: 0 38px 0 14px; font-size: 13px; font-weight: 600; line-height: 1.65; white-space: nowrap; }
         .announcement-bar { --announcement-icon-size: 34px; }
         .announcement-icon { display: grid; width: var(--announcement-icon-size); height: var(--announcement-icon-size); flex: 0 0 var(--announcement-icon-size); place-items: center; border: 1px solid #f4c76b; border-radius: 50%; background: linear-gradient(145deg, #fff8e7, #f4d18b); box-shadow: 0 2px 10px rgba(190, 137, 43, 0.38), inset 0 1px 2px rgba(255, 255, 255, 0.95); color: #875312; font-family: "Segoe UI Emoji", "Apple Color Emoji", sans-serif; font-size: calc(var(--announcement-icon-size) * 0.72); line-height: 1; }
@@ -415,8 +423,53 @@
         .all-reviews-button { display: none; align-items: center; justify-content: center; min-width: 190px; margin: 14px 0 0 auto; padding: 10px 18px; border: 1px solid #087f5b; border-radius: 999px; background: #fff; color: #075f48; font: inherit; font-size: 14px; font-weight: 900; line-height: 1.35; text-align: center; cursor: pointer; }
         .review-actions .all-reviews-button { margin: 0; }
         .all-reviews-button:hover { background: #edfaf5; }
+        .facebook-review-gallery { width: 100%; max-width: 900px; margin: 0 auto 30px; padding: 0 16px; }
+        .facebook-review-gallery[hidden] { display: none !important; }
+        .facebook-review-gallery-panel { position: relative; overflow: hidden; padding: 20px; border: 1px solid #d5e8df; border-radius: 22px; background: radial-gradient(ellipse at 50% 0%, #fff 0%, #f5fbf8 58%, #edf6f1 100%); box-shadow: 0 18px 42px rgba(12, 70, 55, 0.12), inset 0 1px 0 rgba(255,255,255,.95); }
+        .facebook-review-gallery-heading { margin: 0 0 14px; color: #075f48; font-size: 20px; font-weight: 900; text-align: center; }
+        .facebook-review-gallery-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
+        .facebook-review-gallery-viewport { width: min(100%, 560px); flex: 0 1 560px; min-width: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.9); border-radius: 17px; background: linear-gradient(145deg, #eaf3ef, #dce9e3); box-shadow: 0 10px 28px rgba(18, 55, 45, .13), 0 0 0 5px rgba(255,255,255,.58); }
+        .facebook-review-gallery-viewport::-webkit-scrollbar { display: none; }
+        .facebook-review-gallery-track { display: flex; width: 100%; transition: transform .65s cubic-bezier(.22, .72, .24, 1); will-change: transform; }
+        .facebook-review-image-card { display: grid; flex: 0 0 100%; min-width: 0; height: clamp(240px, 42vw, 360px); margin: 0; padding: 12px; place-items: center; overflow: hidden; border: 0; background: transparent; color: inherit; cursor: zoom-in; scroll-snap-align: start; }
+        .facebook-review-image-card:focus-visible { outline: 3px solid #087f5b; outline-offset: -5px; }
+        .facebook-review-image-card img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 5px 12px rgba(21, 49, 39, .16)); }
+        .facebook-review-gallery-meta { display: flex; align-items: center; justify-content: center; min-height: 28px; margin-top: 12px; }
+        .facebook-review-gallery-counter { padding: 4px 12px; border: 1px solid #d8e8e0; border-radius: 999px; background: rgba(255,255,255,.78); color: #28715a; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
+        .facebook-review-gallery .review-carousel-arrow { flex: 0 0 42px; width: 42px; height: 42px; border-color: #d6e7df; box-shadow: 0 6px 16px rgba(15, 55, 43, .12); }
+        .facebook-review-image-dialog { position: relative; width: min(94vw, 1100px); max-width: none; max-height: 94vh; margin: auto; padding: 14px; overflow: visible; border: 1px solid rgba(255,255,255,.18); border-radius: 18px; background: #101a16; color: #fff; box-shadow: 0 24px 80px rgba(0,0,0,.48); }
+        .facebook-review-image-dialog::backdrop { background: rgba(5, 15, 11, .82); backdrop-filter: blur(5px); }
+        .facebook-review-image-dialog-header { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+        .facebook-review-image-dialog-close { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; background: rgba(255,255,255,.1); color: #fff; font-size: 28px; line-height: 1; cursor: pointer; }
+        .facebook-review-image-dialog img { display: block; width: 100%; max-height: calc(94vh - 86px); margin: 0 auto; object-fit: contain; }
+        .recent-order-toast { position: fixed; z-index: 9997; bottom: 24px; left: 24px; display: grid; grid-template-columns: 38px minmax(0, 1fr) 30px; align-items: start; gap: 11px; width: min(390px, calc(100vw - 32px)); padding: 14px; border: 1px solid rgba(15, 155, 114, .22); border-radius: 16px; background: rgba(255,255,255,.97); box-shadow: 0 16px 42px rgba(14, 54, 42, .22); color: #18352e; opacity: 0; transform: translate3d(-12px, 12px, 0); transition: opacity .25s ease, transform .25s ease; pointer-events: none; }
+        .recent-order-toast[hidden] { display: none !important; }
+        .recent-order-toast.is-visible { opacity: 1; transform: translate3d(0, 0, 0); pointer-events: auto; }
+        .recent-order-toast-icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: #e8f7f0; color: #087f5b; }
+        .recent-order-toast-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        .recent-order-toast-content { min-width: 0; }
+        .recent-order-toast-title { display: block; margin: 1px 0 4px; color: #075f48; font-size: 13px; font-weight: 900; }
+        .recent-order-toast-name { display: block; overflow: hidden; color: #263d36; font-size: 14px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+        .recent-order-toast-location, .recent-order-toast-date { display: block; margin-top: 3px; color: #667871; font-size: 11px; line-height: 1.45; overflow-wrap: anywhere; }
+        .recent-order-toast-close { display: grid; width: 28px; height: 28px; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #71817b; font-size: 22px; line-height: 1; cursor: pointer; }
+        .recent-order-toast-close:hover { background: #edf5f1; color: #075f48; }
+        .recent-order-toast-close:focus-visible { outline: 2px solid #087f5b; outline-offset: 2px; }
+        @media (prefers-reduced-motion: reduce) {
+            .facebook-review-gallery-track { transition: none; }
+            .recent-order-toast { transition: none; }
+        }
+        @media (max-width: 480px) {
+            .facebook-review-gallery { margin-bottom: 22px; padding: 0 12px; }
+            .facebook-review-gallery-panel { padding: 14px 10px; border-radius: 17px; }
+            .facebook-review-gallery-heading { margin-bottom: 12px; font-size: 17px; }
+            .facebook-review-gallery-row { gap: 7px; }
+            .facebook-review-gallery .review-carousel-arrow { flex-basis: 34px; width: 34px; height: 34px; }
+            .facebook-review-image-card { height: min(58vh, 390px); min-height: 230px; padding: 8px; }
+            .recent-order-toast { bottom: calc(78px + env(safe-area-inset-bottom)); left: 12px; width: min(370px, calc(100vw - 24px)); }
+        }
         @media (prefers-reduced-motion: reduce) {
             .review-cards { scroll-behavior: auto; }
+            .facebook-review-gallery-viewport { scroll-behavior: auto; }
             .review-pagination-dot { transition: none; }
         }
         .all-reviews-dialog { width: min(720px, calc(100% - 28px)); max-width: none; max-height: min(80vh, 720px); padding: 22px; border: 0; border-radius: 18px; color: #18352e; box-shadow: 0 20px 60px rgba(0, 0, 0, .28); }
@@ -1109,10 +1162,15 @@
             .announcement-message { gap: 7px; padding-right: 28px; font-size: 12px; }
             .announcement-label { padding: 3px 8px; font-size: 10px; }
             .announcement-contact { gap: 5px; padding: 3px 7px; }
+            .offer-ticker { padding: 7px 0; }
+            .offer-ticker-message { padding: 0 28px; font-size: 13px; }
+            .recent-order-toast { bottom: calc(78px + env(safe-area-inset-bottom)); left: 12px; width: min(390px, calc(100vw - 24px)); }
         }
 
         @media (max-width: 420px) {
             .announcement-bar { padding: 8px 0; }
+            .offer-ticker { padding: 8px 0; }
+            .offer-ticker-message { padding: 0 22px; font-size: 12px; }
             .navbar { max-width: 100%; padding-left: 5px; padding-right: 5px; gap: 3px; }
             .logo { font-size: 22px; }
             .nav-links { gap: 2px; }
@@ -1301,6 +1359,10 @@
                 </div>
             </div>
         </section>
+
+        <aside id="offerTicker" class="offer-ticker" aria-label="চলমান অফার" hidden>
+            <div id="offerTickerTrack" class="offer-ticker-track"></div>
+        </aside>
 
         <section class="hero">
             <h1>আপনার প্রয়োজনীয় যেকোনো সেবায় পাশে আছে <span style="color: #008060; background: #fff; padding: 0 6px; border-radius: 4px;">Sheba<span style="color: #d9534f;">Now</span></span></h1>
@@ -1523,6 +1585,31 @@
                 <button type="button" class="all-reviews-button" id="allReviewsButton" aria-haspopup="dialog">সব রিভিউ দেখুন</button>
             </div>
         </section>
+        <section id="facebookReviewGallery" class="facebook-review-gallery" aria-labelledby="facebookReviewGalleryHeading" hidden>
+            <div class="facebook-review-gallery-panel">
+                <h2 id="facebookReviewGalleryHeading" class="facebook-review-gallery-heading">ফেসবুক চ্যাটে গ্রাহকদের রিভিউ</h2>
+                <div class="facebook-review-gallery-row">
+                    <button type="button" class="review-carousel-arrow" id="facebookReviewPrev" aria-label="আগের স্ক্রিনশট" title="আগের স্ক্রিনশট" hidden>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+                    </button>
+                    <div class="facebook-review-gallery-viewport" id="facebookReviewGalleryViewport" role="region" aria-roledescription="carousel" aria-label="ফেসবুক চ্যাট রিভিউ স্ক্রিনশট">
+                        <div class="facebook-review-gallery-track" id="facebookReviewGalleryTrack"></div>
+                    </div>
+                    <button type="button" class="review-carousel-arrow" id="facebookReviewNext" aria-label="পরের স্ক্রিনশট" title="পরের স্ক্রিনশট" hidden>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                    </button>
+                </div>
+                <div class="facebook-review-gallery-meta">
+                    <span id="facebookReviewGalleryCounter" class="facebook-review-gallery-counter" aria-live="polite"></span>
+                </div>
+            </div>
+        </section>
+        <dialog id="facebookReviewImageDialog" class="facebook-review-image-dialog" aria-label="গ্রাহকের ফেসবুক রিভিউ ছবি">
+            <div class="facebook-review-image-dialog-header">
+                <button type="button" id="closeFacebookReviewImage" class="facebook-review-image-dialog-close" aria-label="ছবি বন্ধ করুন">&times;</button>
+            </div>
+            <img id="facebookReviewImageLarge" alt="">
+        </dialog>
         <dialog class="all-reviews-dialog" id="allReviewsDialog" aria-labelledby="allReviewsTitle">
             <div class="all-reviews-dialog-header">
                 <h2 id="allReviewsTitle">সকল গ্রাহক রিভিউ</h2>
@@ -1531,6 +1618,19 @@
             <div class="all-reviews-list" id="allReviewsList"></div>
         </dialog>
     </div>
+
+    <aside id="recentOrderToast" class="recent-order-toast" aria-live="polite" aria-atomic="true" hidden>
+        <span class="recent-order-toast-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 5.5h16v13H4z"></path><path d="M4 9h16"></path><path d="m8 14 2 2 5-5"></path></svg>
+        </span>
+        <div class="recent-order-toast-content">
+            <strong class="recent-order-toast-title">সাম্প্রতিক অর্ডার</strong>
+            <span id="recentOrderToastName" class="recent-order-toast-name"></span>
+            <span id="recentOrderToastLocation" class="recent-order-toast-location"></span>
+            <time id="recentOrderToastDate" class="recent-order-toast-date"></time>
+        </div>
+        <button type="button" id="recentOrderToastClose" class="recent-order-toast-close" aria-label="নোটিফিকেশন বন্ধ করুন">&times;</button>
+    </aside>
 
     <!-- Floating contact widget -->
     <div class="whatsapp-float-container">
@@ -1965,6 +2065,198 @@
         const db = getDatabase(app);
         const REVIEW_PATH = 'siteSettings/reviews';
         const DEFAULT_COMPLETED_ORDERS_LABEL = '0+ সফল অর্ডার';
+        const offerTicker = document.getElementById('offerTicker');
+        const offerTickerTrack = document.getElementById('offerTickerTrack');
+        let currentOfferTicker = null;
+        const RECENT_ORDER_NOTIFICATIONS_PATH = 'siteSettings/recentOrderNotifications';
+        const recentOrderToast = document.getElementById('recentOrderToast');
+        const recentOrderToastName = document.getElementById('recentOrderToastName');
+        const recentOrderToastLocation = document.getElementById('recentOrderToastLocation');
+        const recentOrderToastDate = document.getElementById('recentOrderToastDate');
+        let recentOrderToastUser = null;
+        let recentOrderToastEnabled = false;
+        let recentOrderToastOrders = [];
+        let recentOrderToastIndex = 0;
+        let recentOrderToastTimer = null;
+        let recentOrderToastVisible = false;
+        let recentOrderToastDismissed = false;
+        let recentOrderToastSequenceCompleted = false;
+        let stopRecentOrderToastSettingsListener = null;
+
+        function hideRecentOrderToast() {
+            if (recentOrderToastTimer !== null) {
+                window.clearTimeout(recentOrderToastTimer);
+                recentOrderToastTimer = null;
+            }
+            recentOrderToast.classList.remove('is-visible');
+            recentOrderToast.hidden = true;
+            recentOrderToastVisible = false;
+        }
+
+        function advanceRecentOrderToast() {
+            recentOrderToastTimer = null;
+            if (!recentOrderToastUser || !recentOrderToastEnabled || recentOrderToastDismissed) {
+                hideRecentOrderToast();
+                return;
+            }
+
+            recentOrderToast.classList.remove('is-visible');
+            recentOrderToastTimer = window.setTimeout(() => {
+                recentOrderToastTimer = null;
+                recentOrderToast.hidden = true;
+                recentOrderToastVisible = false;
+                displayNextRecentOrderToast();
+            }, 250);
+        }
+
+        function displayNextRecentOrderToast() {
+            recentOrderToastTimer = null;
+            if (!recentOrderToastUser || !recentOrderToastEnabled || recentOrderToastDismissed) {
+                hideRecentOrderToast();
+                return;
+            }
+            if (recentOrderToastSequenceCompleted || recentOrderToastIndex >= recentOrderToastOrders.length) {
+                recentOrderToastSequenceCompleted = true;
+                hideRecentOrderToast();
+                return;
+            }
+
+            const order = recentOrderToastOrders[recentOrderToastIndex];
+            recentOrderToastIndex += 1;
+            recentOrderToastName.textContent = order.name;
+            recentOrderToastLocation.textContent = order.location;
+            const orderDate = new Date(Number(order.orderAt));
+            recentOrderToastDate.dateTime = orderDate.toISOString();
+            recentOrderToastDate.textContent = orderDate.toLocaleString('bn-BD', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric',
+                hour: 'numeric',
+                minute: '2-digit'
+            });
+            recentOrderToast.hidden = false;
+            recentOrderToastVisible = true;
+            requestAnimationFrame(() => recentOrderToast.classList.add('is-visible'));
+            recentOrderToastTimer = window.setTimeout(advanceRecentOrderToast, 3000);
+        }
+
+        function updateRecentOrderToastAuth(user) {
+            hideRecentOrderToast();
+            recentOrderToastUser = user && !user.isAnonymous ? { uid: user.uid } : null;
+            recentOrderToastDismissed = false;
+            recentOrderToastSequenceCompleted = false;
+            if (stopRecentOrderToastSettingsListener) {
+                stopRecentOrderToastSettingsListener();
+                stopRecentOrderToastSettingsListener = null;
+            }
+            recentOrderToastEnabled = false;
+            recentOrderToastOrders = [];
+            recentOrderToastIndex = 0;
+            if (!recentOrderToastUser) return;
+
+            const listeningUserId = recentOrderToastUser.uid;
+            stopRecentOrderToastSettingsListener = onValue(ref(db, RECENT_ORDER_NOTIFICATIONS_PATH), (snapshot) => {
+                if (recentOrderToastUser?.uid !== listeningUserId) return;
+                const settings = snapshot.val() || {};
+                recentOrderToastEnabled = settings.enabled === true;
+                recentOrderToastOrders = Object.entries(settings.orders || {})
+                    .filter(([id, order]) => id && order && typeof order.name === 'string' && order.name.trim() &&
+                        typeof order.location === 'string' && order.location.trim() && Number.isFinite(Number(order.orderAt)) &&
+                        Number(order.orderAt) > 0 && !Number.isNaN(new Date(Number(order.orderAt)).getTime()))
+                    .map(([id, order]) => ({ id, ...order }))
+                    .sort((first, second) => Number(second.orderAt) - Number(first.orderAt))
+                    .slice(0, 5);
+                recentOrderToastIndex = Math.min(recentOrderToastIndex, recentOrderToastOrders.length);
+                if (!recentOrderToastEnabled) {
+                    hideRecentOrderToast();
+                } else if (recentOrderToastUser && !recentOrderToastSequenceCompleted && !recentOrderToastVisible && recentOrderToastTimer === null) {
+                    displayNextRecentOrderToast();
+                }
+            }, (error) => {
+                if (recentOrderToastUser?.uid !== listeningUserId) return;
+                console.error('Recent order notifications failed to load:', error);
+                recentOrderToastEnabled = false;
+                recentOrderToastOrders = [];
+                hideRecentOrderToast();
+                stopRecentOrderToastSettingsListener = null;
+            });
+        }
+
+        document.getElementById('recentOrderToastClose').addEventListener('click', () => {
+            recentOrderToastDismissed = true;
+            hideRecentOrderToast();
+        });
+
+        function renderOfferTicker(offer) {
+            const text = typeof offer?.text === 'string' ? offer.text.trim() : '';
+            if (!offerTicker || !offerTickerTrack) return;
+            offerTickerTrack.replaceChildren();
+
+            if (!text || offer.enabled === false) {
+                offerTicker.hidden = true;
+                return;
+            }
+
+            offerTicker.hidden = false;
+            const createMessage = () => {
+                const message = document.createElement('span');
+                message.className = 'offer-ticker-message';
+                let plainText = '';
+                const appendPlainText = () => {
+                    if (!plainText) return;
+                    const copy = document.createElement('span');
+                    copy.className = 'offer-ticker-copy';
+                    copy.textContent = plainText;
+                    message.append(copy);
+                    plainText = '';
+                };
+                const emojiPattern = /[\p{Extended_Pictographic}\p{Emoji_Presentation}]|\uFE0F|\u20E3/u;
+                for (const { segment } of new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)) {
+                    if (emojiPattern.test(segment)) {
+                        appendPlainText();
+                        message.append(document.createTextNode(segment));
+                    } else {
+                        plainText += segment;
+                    }
+                }
+                appendPlainText();
+                return message;
+            };
+            const firstCopy = createMessage();
+            offerTickerTrack.append(firstCopy);
+
+            const copyCount = Math.max(1, Math.ceil(offerTicker.clientWidth / firstCopy.getBoundingClientRect().width));
+            for (let index = 1; index < copyCount; index += 1) {
+                const copy = firstCopy.cloneNode(true);
+                copy.setAttribute('aria-hidden', 'true');
+                offerTickerTrack.append(copy);
+            }
+            Array.from(offerTickerTrack.children).forEach((message) => {
+                const copy = message.cloneNode(true);
+                copy.setAttribute('aria-hidden', 'true');
+                offerTickerTrack.append(copy);
+            });
+
+            const announcementTrack = document.querySelector('.announcement-track');
+            if (announcementTrack && offerTickerTrack.scrollWidth) {
+                const announcementDuration = Number.parseFloat(getComputedStyle(announcementTrack).animationDuration);
+                const announcementLoopWidth = announcementTrack.scrollWidth / 2;
+                const offerLoopWidth = offerTickerTrack.scrollWidth / 2;
+                if (announcementDuration > 0 && announcementLoopWidth > 0) {
+                    offerTickerTrack.style.animationDuration = `${announcementDuration * offerLoopWidth / announcementLoopWidth * 0.9}s`;
+                }
+            }
+        }
+
+        onValue(ref(db, 'siteSettings/offerTicker'), (snapshot) => {
+            currentOfferTicker = snapshot.exists() ? snapshot.val() : null;
+            renderOfferTicker(currentOfferTicker);
+        }, (error) => {
+            console.error('Offer ticker load failed:', error);
+            currentOfferTicker = null;
+            renderOfferTicker(null);
+        });
+        window.addEventListener('resize', () => renderOfferTicker(currentOfferTicker));
 
         function normalizeReviewSnapshot(snapshot) {
             const reviews = [];
@@ -1976,6 +2268,131 @@
             });
             return reviews.sort((first, second) => Number(second.updatedAt || second.createdAt || 0) - Number(first.updatedAt || first.createdAt || 0));
         }
+
+        const facebookReviewGallery = document.getElementById('facebookReviewGallery');
+        const facebookReviewGalleryViewport = document.getElementById('facebookReviewGalleryViewport');
+        const facebookReviewGalleryTrack = document.getElementById('facebookReviewGalleryTrack');
+        const facebookReviewPrev = document.getElementById('facebookReviewPrev');
+        const facebookReviewNext = document.getElementById('facebookReviewNext');
+        const facebookReviewGalleryCounter = document.getElementById('facebookReviewGalleryCounter');
+        const facebookReviewImageDialog = document.getElementById('facebookReviewImageDialog');
+        const facebookReviewImageLarge = document.getElementById('facebookReviewImageLarge');
+        let facebookReviewImages = [];
+        let facebookReviewSlideIndex = 0;
+        let facebookReviewGalleryPaused = false;
+        let facebookReviewPointerStart = null;
+
+        function getVisibleFacebookReviewImages() {
+            return 1;
+        }
+
+        function updateFacebookReviewGalleryControls() {
+            const canNavigate = facebookReviewImages.length > 1;
+            facebookReviewPrev.hidden = !canNavigate;
+            facebookReviewNext.hidden = !canNavigate;
+            facebookReviewGalleryCounter.textContent = facebookReviewImages.length > 1
+                ? `${facebookReviewSlideIndex + 1} / ${facebookReviewImages.length}`
+                : '';
+        }
+
+        function scrollFacebookReviewGallery(index, behavior = 'smooth') {
+            if (!facebookReviewImages.length) return;
+            facebookReviewSlideIndex = (index + facebookReviewImages.length) % facebookReviewImages.length;
+            facebookReviewGalleryTrack.style.transition = behavior === 'auto' ? 'none' : '';
+            facebookReviewGalleryTrack.style.transform = `translate3d(-${facebookReviewSlideIndex * 100}%, 0, 0)`;
+            updateFacebookReviewGalleryControls();
+            if (behavior === 'auto') {
+                requestAnimationFrame(() => { facebookReviewGalleryTrack.style.transition = ''; });
+            }
+        }
+
+        function renderFacebookReviewGallery(images) {
+            facebookReviewImages = images.slice(0, 5);
+            facebookReviewGalleryTrack.replaceChildren();
+            facebookReviewGallery.hidden = !facebookReviewImages.length;
+            facebookReviewSlideIndex = 0;
+            facebookReviewGalleryTrack.style.transform = 'translate3d(0, 0, 0)';
+            if (!facebookReviewImages.length) {
+                updateFacebookReviewGalleryControls();
+                return;
+            }
+
+            facebookReviewImages.forEach((image, index) => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'facebook-review-image-card';
+                card.setAttribute('aria-label', `ছবি বড় করে দেখুন: ${index + 1} / ${facebookReviewImages.length}`);
+                const screenshot = document.createElement('img');
+                screenshot.src = image.imageUrl;
+                screenshot.alt = `গ্রাহকের ফেসবুক চ্যাট রিভিউ ${index + 1}`;
+                screenshot.loading = index < getVisibleFacebookReviewImages() ? 'eager' : 'lazy';
+                screenshot.decoding = 'async';
+                card.append(screenshot);
+                card.addEventListener('click', () => {
+                    facebookReviewImageLarge.src = image.imageUrl;
+                    facebookReviewImageLarge.alt = screenshot.alt;
+                    facebookReviewImageDialog.showModal();
+                });
+                facebookReviewGalleryTrack.append(card);
+            });
+            scrollFacebookReviewGallery(0, 'auto');
+        }
+
+        function navigateFacebookReviewGallery(direction) {
+            if (facebookReviewImages.length < 2) return;
+            scrollFacebookReviewGallery(facebookReviewSlideIndex + direction);
+        }
+
+        onValue(ref(db, 'siteSettings/facebookReviewScreenshots'), (snapshot) => {
+            const images = [];
+            snapshot.forEach((child) => {
+                const image = child.val() || {};
+                if (image.enabled !== false && typeof image.imageUrl === 'string' && image.imageUrl.trim()) {
+                    images.push({ id: child.key, ...image });
+                }
+            });
+            images.sort((first, second) => Number(first.createdAt || 0) - Number(second.createdAt || 0));
+            renderFacebookReviewGallery(images);
+        }, (error) => {
+            console.error('Facebook review screenshots load failed:', error);
+            renderFacebookReviewGallery([]);
+        });
+
+        facebookReviewPrev.addEventListener('click', () => navigateFacebookReviewGallery(-1));
+        facebookReviewNext.addEventListener('click', () => navigateFacebookReviewGallery(1));
+        document.getElementById('closeFacebookReviewImage').addEventListener('click', () => facebookReviewImageDialog.close());
+        facebookReviewImageDialog.addEventListener('click', (event) => {
+            if (event.target === facebookReviewImageDialog) facebookReviewImageDialog.close();
+        });
+        facebookReviewGalleryViewport.addEventListener('pointerdown', (event) => {
+            facebookReviewPointerStart = event.clientX;
+        });
+        facebookReviewGalleryViewport.addEventListener('pointerup', (event) => {
+            if (facebookReviewPointerStart === null) return;
+            const distance = event.clientX - facebookReviewPointerStart;
+            facebookReviewPointerStart = null;
+            if (Math.abs(distance) > 45) navigateFacebookReviewGallery(distance < 0 ? 1 : -1);
+        });
+        facebookReviewGalleryViewport.addEventListener('pointercancel', () => { facebookReviewPointerStart = null; });
+        facebookReviewGallery.addEventListener('pointerenter', (event) => {
+            if (event.pointerType === 'mouse') facebookReviewGalleryPaused = true;
+        });
+        facebookReviewGallery.addEventListener('pointerleave', (event) => {
+            if (event.pointerType === 'mouse') facebookReviewGalleryPaused = false;
+        });
+        facebookReviewGallery.addEventListener('focusin', () => { facebookReviewGalleryPaused = true; });
+        facebookReviewGallery.addEventListener('focusout', (event) => {
+            if (!facebookReviewGallery.contains(event.relatedTarget)) facebookReviewGalleryPaused = false;
+        });
+        window.addEventListener('resize', () => {
+            if (!facebookReviewGallery.hidden) {
+                scrollFacebookReviewGallery(facebookReviewSlideIndex, 'auto');
+            }
+        });
+        window.setInterval(() => {
+            if (document.hidden || facebookReviewGalleryPaused) return;
+            navigateFacebookReviewGallery(1);
+        }, 3000);
 
         function createReviewCard(review) {
             const avatarColors = ['#0b8061', '#2875b9', '#8a57b5', '#d06a35', '#168c91', '#bb4d70'];
@@ -4463,6 +4880,7 @@
 
         onAuthStateChanged(auth, async (user) => {
             const registeredUser = user && !user.isAnonymous;
+            updateRecentOrderToastAuth(user);
             mobileBottomAuth.dataset.authState = registeredUser ? "logout" : "login";
             mobileBottomLoginIcon.hidden = Boolean(registeredUser);
             mobileBottomLogoutIcon.hidden = !registeredUser;
@@ -4514,6 +4932,9 @@
                 'সব সেবা': 'All Services', 'আমার বুকিং': 'My Bookings', 'হোম': 'Home', 'কল': 'Call',
                 'গ্রাহকদের রিভিউ ও রেটিং': 'Customer Reviews & Ratings', '৫-এর মধ্যে': 'out of 5',
                 'রেটিংয়ের পরিসংখ্যান': 'Rating Breakdown', 'সকল গ্রাহক রিভিউ': 'All Customer Reviews',
+                'ফেসবুক চ্যাটে গ্রাহকদের রিভিউ': 'Customer Reviews from Facebook Chats',
+                'ফেসবুক চ্যাট রিভিউ স্ক্রিনশট': 'Facebook Chat Review Screenshots',
+                'আগের স্ক্রিনশট': 'Previous screenshot', 'পরের স্ক্রিনশট': 'Next screenshot',
                 'সব রিভিউ দেখুন': 'See All Reviews', 'এখনো কোনো গ্রাহক রিভিউ যোগ করা হয়নি।': 'No customer reviews have been added yet.',
                 'এখনো কোনো রিভিউ নেই': 'No reviews yet',
                 'রিভিউ লোড হচ্ছে...': 'Loading reviews...', 'রিভিউ লোড করা যায়নি': 'Could not load reviews',
@@ -4639,6 +5060,8 @@
                 if (languageToggle) languageToggle.setAttribute('aria-label', currentLanguage === 'en' ? 'Switch to Bengali' : 'Switch to English');
                 const announcementBar = document.querySelector('.announcement-bar');
                 if (announcementBar) announcementBar.setAttribute('aria-label', currentLanguage === 'en' ? 'Service announcement' : 'সেবা সংক্রান্ত ঘোষণা');
+                const offerTickerBar = document.getElementById('offerTicker');
+                if (offerTickerBar) offerTickerBar.setAttribute('aria-label', currentLanguage === 'en' ? 'Scrolling offer' : 'চলমান অফার');
                 document.querySelectorAll('.announcement-phone').forEach((link) => {
                     link.setAttribute('aria-label', currentLanguage === 'en' ? 'Call 01577-707450' : '01577-707450 নম্বরে কল করুন');
                 });

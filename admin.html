@@ -204,6 +204,20 @@
         .review-admin-actions button { padding: 6px 10px; border: 0; border-radius: 7px; color: #fff; background: #087f5b; font-weight: 700; cursor: pointer; }
         .review-admin-actions .delete-review { background: #c62828; }
         #reviewAdminMessage, #reviewOrdersMessage { grid-column: 1 / -1; min-height: 18px; margin: 0; font-size: 12px; }
+        .facebook-review-upload-form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+        .facebook-review-upload-form input[type="file"] { flex: 1 1 260px; min-width: 0; }
+        .facebook-review-upload-form button, .facebook-review-image-actions button { min-height: 38px; padding: 8px 12px; border: 0; border-radius: 8px; background: #087f5b; color: #fff; font-weight: 800; cursor: pointer; }
+        .facebook-review-upload-form button:disabled, .facebook-review-image-actions button:disabled { opacity: .6; cursor: wait; }
+        .facebook-review-admin-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+        .facebook-review-admin-item { min-width: 0; padding: 10px; border: 1px solid #e1ebe6; border-radius: 10px; background: #fff; }
+        .facebook-review-admin-item img { display: block; width: 100%; height: 220px; margin-bottom: 9px; border: 1px solid #edf2ef; border-radius: 8px; background: #f5f8f6; object-fit: contain; }
+        .facebook-review-admin-status { display: block; margin-bottom: 8px; color: #087f5b; font-size: 12px; font-weight: 800; }
+        .facebook-review-admin-status.is-disabled { color: #64748b; }
+        .facebook-review-image-actions { display: grid; gap: 8px; }
+        .facebook-review-image-actions input[type="file"] { width: 100%; min-width: 0; }
+        .facebook-review-image-actions .disable-review-screenshot { background: #64748b; }
+        .facebook-review-image-actions .delete-review { background: #c62828; }
+        #facebookReviewUploadMessage { grid-column: 1 / -1; min-height: 18px; margin: 0; color: #087f5b; font-size: 12px; }
         .service-offer-controls { display: flex; align-items: center; gap: 8px; flex: 1 1 100%; flex-wrap: wrap; min-width: 0; }
         .service-offer-controls input { flex: 1 1 220px; min-width: 0; padding: 9px 10px; border: 1px solid #d5e3de; border-radius: 8px; background: #fff; color: #18352e; font: inherit; }
         .service-offer-controls input:focus { outline: 2px solid rgba(15, 155, 114, 0.2); border-color: #0f9b72; }
@@ -244,6 +258,23 @@
         #offerNotificationForm .btn-submit { grid-column: 1 / -1; width: 100%; padding: 13px 18px; border-radius: 11px; background: linear-gradient(135deg, #087f5b, #0f9b72); box-shadow: 0 10px 18px rgba(8, 127, 91, 0.18); transition: transform 0.2s ease, box-shadow 0.2s ease; }
         #offerNotificationForm .btn-submit:hover { transform: translateY(-1px); box-shadow: 0 14px 24px rgba(8, 127, 91, 0.24); }
         #offerNotificationMessage { position: relative; z-index: 1; }
+        .offer-ticker-admin-card { position: relative; z-index: 1; }
+        #offerTickerForm { display: grid; gap: 12px; }
+        #offerTickerForm input[type="text"] { width: 100%; margin: 0; padding: 13px 14px; border: 1px solid #dceae5; border-radius: 11px; outline: none; background: rgba(255,255,255,0.86); color: #18352e; }
+        #offerTickerForm input[type="text"]:focus { border-color: #0f9b72; box-shadow: 0 0 0 4px rgba(15, 155, 114, 0.11); }
+        .offer-ticker-admin-hint { color: #60736e; font-size: 12px; line-height: 1.6; }
+        .offer-ticker-admin-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+        .offer-ticker-admin-actions button { min-height: 42px; padding: 10px 16px; border: 0; border-radius: 9px; background: linear-gradient(135deg, #087f5b, #0f9b72); color: #fff; font-weight: 800; cursor: pointer; }
+        .offer-ticker-admin-actions .disable-btn { background: #64748b; }
+        .offer-ticker-admin-actions .delete-btn { background: #d12d2d; }
+        #offerTickerMessage { min-height: 1.4em; color: #087f5b; font-size: 12px; }
+        .recent-order-admin-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+        .recent-order-admin-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+        .recent-order-admin-actions button, #recentOrderNotificationForm button { min-height: 40px; padding: 9px 13px; border: 0; border-radius: 8px; background: #087f5b; color: #fff; font-weight: 800; cursor: pointer; }
+        .recent-order-admin-actions .disable-btn { background: #64748b; }
+        #recentOrderNotificationForm #cancelRecentOrderEdit { background: #64748b; }
+        #recentOrderNotificationMessage { grid-column: 1 / -1; min-height: 1.4em; margin: 0; font-size: 12px; }
+        .recent-order-admin-status { margin: 0 0 10px; color: #60736e; font-size: 12px; font-weight: 800; }
 
         @media (max-width: 640px) {
             #offerNotificationForm { grid-template-columns: 1fr; }
@@ -252,6 +283,8 @@
             .offer-card-heading h3 { font-size: 17px; }
             .review-orders-form, #reviewAdminForm { grid-template-columns: 1fr; }
             .review-admin-card textarea, #reviewAdminMessage, #reviewOrdersMessage { grid-column: auto; }
+            .recent-order-admin-form { grid-template-columns: 1fr; }
+            #recentOrderNotificationMessage { grid-column: auto; }
         }
 
         footer { background: #222; color: #aaa; text-align: center; padding: 30px 20px; margin-top: 50px; }
@@ -302,6 +335,21 @@
                 <button type="button" id="deleteBannerBtn" class="delete-btn">ডিলিট করুন</button>
             </div>
         </div>
+
+        <section class="banner-admin-card offer-admin-card offer-ticker-admin-card" aria-labelledby="offerTickerHeading">
+            <h3 id="offerTickerHeading">হোমপেজের চলমান অফার বার</h3>
+            <p class="offer-ticker-admin-hint">লেখাটি সেভ করলে হোমপেজে সার্ভিস পরিচিতির ঠিক উপরে ডান থেকে বামে চলবে। Enable করলে দেখাবে, Disable করলে লেখাটি না মুছে শুধু লুকানো থাকবে।</p>
+            <form id="offerTickerForm">
+                <input type="text" id="offerTickerTextInput" maxlength="300" placeholder="অফারের লেখা লিখুন" aria-label="চলমান অফারের লেখা">
+                <div class="offer-ticker-admin-actions">
+                    <button type="submit">অফার সেভ করুন</button>
+                    <button type="button" id="enableOfferTickerButton">Enable</button>
+                    <button type="button" class="disable-btn" id="disableOfferTickerButton">Disable</button>
+                    <button type="button" class="delete-btn" id="deleteOfferTickerButton">অফার মুছুন</button>
+                </div>
+            </form>
+            <p id="offerTickerMessage" role="status" aria-live="polite"></p>
+        </section>
 
         <div class="banner-admin-card offer-admin-card">
             <div class="offer-card-heading">
@@ -363,6 +411,37 @@
                 <p id="reviewAdminMessage" role="status"></p>
             </form>
             <div id="reviewAdminList" class="review-admin-list" aria-live="polite"></div>
+        </section>
+
+        <section class="review-admin-card" aria-labelledby="facebookReviewAdminHeading">
+            <h3 id="facebookReviewAdminHeading">ফেসবুক চ্যাট রিভিউ স্ক্রিনশট</h3>
+            <p>সর্বোচ্চ ৫টি স্ক্রিনশট আপলোড করুন। প্রতিটি ছবির নিচ থেকে সেটি বদলাতে, ওয়েবসাইটে Enable/Disable করতে বা মুছতে পারবেন। ওয়েবসাইটে একবারে একটি করে ছবি স্লাইড হবে।</p>
+            <form id="facebookReviewUploadForm" class="facebook-review-upload-form">
+                <input type="file" id="facebookReviewUploadInput" accept="image/*" multiple aria-label="ফেসবুক চ্যাট রিভিউ স্ক্রিনশট নির্বাচন করুন">
+                <button type="submit">স্ক্রিনশট আপলোড করুন</button>
+                <p id="facebookReviewUploadMessage" role="status" aria-live="polite"></p>
+            </form>
+            <div id="facebookReviewAdminList" class="facebook-review-admin-list" aria-live="polite">স্ক্রিনশট লোড হচ্ছে...</div>
+        </section>
+
+        <section class="review-admin-card" aria-labelledby="recentOrderNotificationHeading">
+            <h3 id="recentOrderNotificationHeading">রিসেন্ট অর্ডার নোটিফিকেশন</h3>
+            <p>লগইন করা গ্রাহকেরা লগইন করলেই সর্বশেষ ৫টি অর্ডার থেকে নোটিফিকেশন দেখবেন; প্রতি ৩ সেকেন্ডে পরের অর্ডার আসবে। ক্রস বাটনে চাপলে নোটিফিকেশন বন্ধ হবে। লগআউট করে আবার লগইন করলে তালিকাটি প্রথম থেকে আবার দেখাবে।</p>
+            <div class="recent-order-admin-actions">
+                <button type="button" id="enableRecentOrderNotifications">Enable</button>
+                <button type="button" id="disableRecentOrderNotifications" class="disable-btn">Disable</button>
+            </div>
+            <p id="recentOrderNotificationStatus" class="recent-order-admin-status" role="status">নোটিফিকেশন সেটিংস লোড হচ্ছে...</p>
+            <form id="recentOrderNotificationForm" class="recent-order-admin-form">
+                <input type="hidden" id="recentOrderNotificationId">
+                <input type="text" id="recentOrderCustomerName" maxlength="100" placeholder="অর্ডারকারীর নাম" aria-label="অর্ডারকারীর নাম" required>
+                <input type="text" id="recentOrderCustomerLocation" maxlength="160" placeholder="লোকেশন" aria-label="অর্ডারকারীর লোকেশন" required>
+                <input type="datetime-local" id="recentOrderDateTime" aria-label="অর্ডারের তারিখ ও সময়" required>
+                <button type="submit" id="saveRecentOrderNotification">অর্ডার যোগ করুন</button>
+                <button type="button" id="cancelRecentOrderEdit" hidden>সম্পাদনা বাতিল</button>
+                <p id="recentOrderNotificationMessage" role="status" aria-live="polite"></p>
+            </form>
+            <div id="recentOrderNotificationList" class="review-admin-list" aria-live="polite">অর্ডার লোড হচ্ছে...</div>
         </section>
 
         <div style="overflow-x: auto;">
@@ -448,8 +527,8 @@
     <!-- Firebase SDK Scripts -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-        import { getDatabase, ref, push, set, get, update, remove, query, orderByChild, limitToLast } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
-        import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
+        import { getDatabase, ref, push, set, get, update, remove, onValue, query, orderByChild, limitToLast } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+        import { getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
         import { updateBookingWithNotifications } from "./booking-notifications.js";
 
         const firebaseConfig = {
@@ -467,6 +546,8 @@
         const storage = getStorage(app);
 
         const REVIEW_PATH = 'siteSettings/reviews';
+        const OFFER_TICKER_PATH = 'siteSettings/offerTicker';
+        const RECENT_ORDER_NOTIFICATIONS_PATH = 'siteSettings/recentOrderNotifications';
         const completedOrdersInput = document.getElementById('completedOrdersInput');
         const reviewOrdersForm = document.getElementById('reviewOrdersForm');
         const reviewOrdersMessage = document.getElementById('reviewOrdersMessage');
@@ -482,6 +563,493 @@
         const saveReviewButton = document.getElementById('saveReviewButton');
         const cancelReviewEdit = document.getElementById('cancelReviewEdit');
         let adminReviews = [];
+        const offerTickerForm = document.getElementById('offerTickerForm');
+        const offerTickerTextInput = document.getElementById('offerTickerTextInput');
+        const offerTickerMessage = document.getElementById('offerTickerMessage');
+        const enableOfferTickerButton = document.getElementById('enableOfferTickerButton');
+        const disableOfferTickerButton = document.getElementById('disableOfferTickerButton');
+        const deleteOfferTickerButton = document.getElementById('deleteOfferTickerButton');
+        let offerTickerEnabled = true;
+        const recentOrderNotificationForm = document.getElementById('recentOrderNotificationForm');
+        const recentOrderNotificationId = document.getElementById('recentOrderNotificationId');
+        const recentOrderCustomerName = document.getElementById('recentOrderCustomerName');
+        const recentOrderCustomerLocation = document.getElementById('recentOrderCustomerLocation');
+        const recentOrderDateTime = document.getElementById('recentOrderDateTime');
+        const recentOrderNotificationMessage = document.getElementById('recentOrderNotificationMessage');
+        const recentOrderNotificationStatus = document.getElementById('recentOrderNotificationStatus');
+        const recentOrderNotificationList = document.getElementById('recentOrderNotificationList');
+        const saveRecentOrderNotification = document.getElementById('saveRecentOrderNotification');
+        const cancelRecentOrderEdit = document.getElementById('cancelRecentOrderEdit');
+        let recentOrderNotifications = [];
+        let recentOrderNotificationsEnabled = false;
+        let stopRecentOrderNotificationsListener = null;
+        const FACEBOOK_REVIEW_SCREENSHOTS_PATH = 'siteSettings/facebookReviewScreenshots';
+        const MAX_FACEBOOK_REVIEW_SCREENSHOTS = 5;
+        const facebookReviewUploadForm = document.getElementById('facebookReviewUploadForm');
+        const facebookReviewUploadInput = document.getElementById('facebookReviewUploadInput');
+        const facebookReviewUploadMessage = document.getElementById('facebookReviewUploadMessage');
+        const facebookReviewAdminList = document.getElementById('facebookReviewAdminList');
+        let facebookReviewScreenshots = [];
+        let stopFacebookReviewScreenshotsListener = null;
+
+        function renderFacebookReviewAdminList() {
+            facebookReviewAdminList.replaceChildren();
+            if (!facebookReviewScreenshots.length) {
+                facebookReviewAdminList.textContent = 'এখনো কোনো স্ক্রিনশট আপলোড করা হয়নি।';
+                return;
+            }
+
+            facebookReviewScreenshots.forEach((screenshot, index) => {
+                const card = document.createElement('article');
+                card.className = 'facebook-review-admin-item';
+                const preview = document.createElement('img');
+                preview.src = screenshot.imageUrl;
+                preview.alt = `ফেসবুক চ্যাট রিভিউ স্ক্রিনশট ${index + 1}`;
+                preview.loading = 'lazy';
+                const status = document.createElement('span');
+                status.className = `facebook-review-admin-status${screenshot.enabled === false ? ' is-disabled' : ''}`;
+                status.textContent = screenshot.enabled === false ? 'ওয়েবসাইটে বন্ধ আছে' : 'ওয়েবসাইটে চালু আছে';
+                const actions = document.createElement('div');
+                actions.className = 'facebook-review-image-actions';
+                const visibilityButton = document.createElement('button');
+                visibilityButton.type = 'button';
+                visibilityButton.className = 'disable-review-screenshot';
+                visibilityButton.textContent = screenshot.enabled === false ? 'Enable' : 'Disable';
+                visibilityButton.addEventListener('click', async () => {
+                    visibilityButton.disabled = true;
+                    facebookReviewUploadMessage.textContent = '';
+                    try {
+                        await update(ref(db, `${FACEBOOK_REVIEW_SCREENSHOTS_PATH}/${screenshot.id}`), {
+                            enabled: screenshot.enabled === false,
+                            updatedAt: Date.now()
+                        });
+                        facebookReviewUploadMessage.style.color = '#087f5b';
+                        facebookReviewUploadMessage.textContent = screenshot.enabled === false
+                            ? 'স্ক্রিনশটটি আবার ওয়েবসাইটে দেখানো হবে।'
+                            : 'স্ক্রিনশটটি লুকানো হয়েছে; মুছে ফেলা হয়নি।';
+                    } catch (error) {
+                        console.error('Facebook review screenshot visibility update failed:', error);
+                        facebookReviewUploadMessage.style.color = '#b42318';
+                        facebookReviewUploadMessage.textContent = `স্ক্রিনশটের অবস্থা পরিবর্তন করা যায়নি: ${error.message}`;
+                    } finally {
+                        visibilityButton.disabled = false;
+                    }
+                });
+                const fileInput = document.createElement('input');
+                fileInput.type = 'file';
+                fileInput.accept = 'image/*';
+                fileInput.setAttribute('aria-label', `স্ক্রিনশট ${index + 1} পরিবর্তনের জন্য ছবি নির্বাচন করুন`);
+                const replaceButton = document.createElement('button');
+                replaceButton.type = 'button';
+                replaceButton.textContent = 'ছবি পরিবর্তন করুন';
+                replaceButton.disabled = true;
+                fileInput.addEventListener('change', () => {
+                    replaceButton.disabled = !fileInput.files?.[0];
+                });
+                replaceButton.addEventListener('click', async () => {
+                    const file = fileInput.files?.[0];
+                    if (!file) return;
+                    replaceButton.disabled = true;
+                    facebookReviewUploadMessage.textContent = 'নতুন স্ক্রিনশট আপলোড হচ্ছে...';
+                    try {
+                        const replacement = await uploadFacebookReviewScreenshot(file, screenshot.id);
+                        await update(ref(db, `${FACEBOOK_REVIEW_SCREENSHOTS_PATH}/${screenshot.id}`), replacement);
+                        if (screenshot.storagePath) {
+                            try {
+                                await deleteObject(storageRef(storage, screenshot.storagePath));
+                            } catch (error) {
+                                console.error('Replaced Facebook review screenshot cleanup failed:', error);
+                                facebookReviewUploadMessage.style.color = '#b42318';
+                                facebookReviewUploadMessage.textContent = 'স্ক্রিনশট বদলানো হয়েছে, তবে পুরোনো ফাইলটি Storage থেকে মুছতে সমস্যা হয়েছে।';
+                                return;
+                            }
+                        }
+                        facebookReviewUploadMessage.style.color = '#087f5b';
+                        facebookReviewUploadMessage.textContent = 'স্ক্রিনশট পরিবর্তন করা হয়েছে।';
+                    } catch (error) {
+                        console.error('Facebook review screenshot replacement failed:', error);
+                        facebookReviewUploadMessage.style.color = '#b42318';
+                        facebookReviewUploadMessage.textContent = `স্ক্রিনশট পরিবর্তন করা যায়নি: ${error.message}`;
+                    } finally {
+                        replaceButton.disabled = !fileInput.files?.[0];
+                    }
+                });
+                const deleteButton = document.createElement('button');
+                deleteButton.type = 'button';
+                deleteButton.className = 'delete-review';
+                deleteButton.textContent = 'স্ক্রিনশট মুছুন';
+                deleteButton.addEventListener('click', async () => {
+                    if (!window.confirm('এই ফেসবুক রিভিউ স্ক্রিনশটটি মুছে ফেলবেন?')) return;
+                    deleteButton.disabled = true;
+                    facebookReviewUploadMessage.textContent = '';
+                    try {
+                        await remove(ref(db, `${FACEBOOK_REVIEW_SCREENSHOTS_PATH}/${screenshot.id}`));
+                        if (screenshot.storagePath) {
+                            try {
+                                await deleteObject(storageRef(storage, screenshot.storagePath));
+                            } catch (error) {
+                                console.error('Facebook review screenshot cleanup failed:', error);
+                                facebookReviewUploadMessage.style.color = '#b42318';
+                                facebookReviewUploadMessage.textContent = 'স্ক্রিনশট সাইট থেকে সরানো হয়েছে, তবে Storage থেকে ফাইলটি মুছতে সমস্যা হয়েছে।';
+                                return;
+                            }
+                        }
+                        facebookReviewUploadMessage.style.color = '#087f5b';
+                        facebookReviewUploadMessage.textContent = 'স্ক্রিনশট মুছে ফেলা হয়েছে।';
+                    } catch (error) {
+                        console.error('Facebook review screenshot delete failed:', error);
+                        facebookReviewUploadMessage.style.color = '#b42318';
+                        facebookReviewUploadMessage.textContent = `স্ক্রিনশট মুছতে সমস্যা হয়েছে: ${error.message}`;
+                    } finally {
+                        deleteButton.disabled = false;
+                    }
+                });
+                actions.append(visibilityButton, fileInput, replaceButton, deleteButton);
+                card.append(preview, status, actions);
+                facebookReviewAdminList.append(card);
+            });
+        }
+
+        function loadFacebookReviewScreenshots() {
+            if (stopFacebookReviewScreenshotsListener) stopFacebookReviewScreenshotsListener();
+            facebookReviewAdminList.textContent = 'স্ক্রিনশট লোড হচ্ছে...';
+            stopFacebookReviewScreenshotsListener = onValue(ref(db, FACEBOOK_REVIEW_SCREENSHOTS_PATH), (snapshot) => {
+                facebookReviewScreenshots = [];
+                snapshot.forEach((child) => {
+                    const screenshot = child.val() || {};
+                    if (typeof screenshot.imageUrl === 'string' && screenshot.imageUrl.trim()) {
+                        facebookReviewScreenshots.push({ ...screenshot, id: child.key });
+                    }
+                });
+                facebookReviewScreenshots.sort((first, second) => Number(first.createdAt || 0) - Number(second.createdAt || 0));
+                renderFacebookReviewAdminList();
+            }, (error) => {
+                console.error('Facebook review screenshot settings load failed:', error);
+                facebookReviewAdminList.textContent = 'স্ক্রিনশট লোড করা যায়নি। আবার চেষ্টা করুন।';
+                facebookReviewUploadMessage.style.color = '#b42318';
+                facebookReviewUploadMessage.textContent = `লোড করতে সমস্যা হয়েছে: ${error.message}`;
+            });
+        }
+
+        async function uploadFacebookReviewScreenshot(file, screenshotId) {
+            if (!file.type.startsWith('image/')) {
+                throw new Error('শুধু image ফাইল আপলোড করা যাবে।');
+            }
+            const imagePath = `facebook-review-screenshots/${screenshotId}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '-')}`;
+            const uploadedFile = await uploadBytes(storageRef(storage, imagePath), file, {
+                contentType: file.type,
+                cacheControl: 'public,max-age=31536000,immutable'
+            });
+            return {
+                imageUrl: await getDownloadURL(uploadedFile.ref),
+                storagePath: imagePath
+            };
+        }
+
+        facebookReviewUploadForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const files = Array.from(facebookReviewUploadInput.files || []);
+            if (!files.length) {
+                facebookReviewUploadMessage.style.color = '#b42318';
+                facebookReviewUploadMessage.textContent = 'আগে অন্তত একটি স্ক্রিনশট নির্বাচন করুন।';
+                return;
+            }
+            const remainingSlots = MAX_FACEBOOK_REVIEW_SCREENSHOTS - facebookReviewScreenshots.length;
+            if (files.length > remainingSlots) {
+                facebookReviewUploadMessage.style.color = '#b42318';
+                facebookReviewUploadMessage.textContent = remainingSlots > 0
+                    ? `সর্বোচ্চ ৫টি স্ক্রিনশট রাখা যাবে। এখন আরও ${remainingSlots}টি আপলোড করতে পারবেন।`
+                    : 'সর্বোচ্চ ৫টি স্ক্রিনশট রাখা যাবে। নতুন ছবি দিতে আগে একটি মুছুন।';
+                return;
+            }
+
+            const submitButton = facebookReviewUploadForm.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
+            facebookReviewUploadMessage.style.color = '#087f5b';
+            facebookReviewUploadMessage.textContent = `${files.length}টি স্ক্রিনশট আপলোড হচ্ছে...`;
+            let uploadedCount = 0;
+            const errors = [];
+            for (const [index, file] of files.entries()) {
+                const screenshotRef = push(ref(db, FACEBOOK_REVIEW_SCREENSHOTS_PATH));
+                if (!screenshotRef.key) {
+                    errors.push(`${file.name}: স্ক্রিনশট ID তৈরি করা যায়নি।`);
+                    continue;
+                }
+                let uploadedImage;
+                try {
+                    uploadedImage = await uploadFacebookReviewScreenshot(file, screenshotRef.key);
+                    await set(screenshotRef, {
+                        ...uploadedImage,
+                        name: file.name,
+                        enabled: true,
+                        createdAt: Date.now() + index
+                    });
+                    uploadedCount += 1;
+                } catch (error) {
+                    console.error(`Facebook review screenshot upload failed (${file.name}):`, error);
+                    errors.push(`${file.name}: ${error.message}`);
+                    if (uploadedImage) {
+                        try {
+                            await deleteObject(storageRef(storage, uploadedImage.storagePath));
+                        } catch (cleanupError) {
+                            console.error('Failed to clean up incomplete Facebook review screenshot upload:', cleanupError);
+                        }
+                    }
+                }
+            }
+            facebookReviewUploadMessage.style.color = errors.length ? '#b42318' : '#087f5b';
+            facebookReviewUploadMessage.textContent = errors.length
+                ? `${uploadedCount}টি আপলোড হয়েছে; ${errors.length}টি ব্যর্থ হয়েছে। ${errors.slice(0, 2).join(' ')}`
+                : `${uploadedCount}টি স্ক্রিনশট সফলভাবে আপলোড হয়েছে।`;
+            facebookReviewUploadForm.reset();
+            submitButton.disabled = false;
+        });
+
+        async function loadOfferTickerSettings() {
+            offerTickerMessage.textContent = '';
+            try {
+                const snapshot = await get(ref(db, OFFER_TICKER_PATH));
+                const offer = snapshot.exists() ? snapshot.val() : null;
+                offerTickerTextInput.value = typeof offer?.text === 'string' ? offer.text : '';
+                offerTickerEnabled = offer?.enabled !== false;
+            } catch (error) {
+                console.error('Offer ticker settings load failed:', error);
+                offerTickerMessage.style.color = '#b42318';
+                offerTickerMessage.textContent = `অফার সেটিংস লোড করা যায়নি: ${error.message}`;
+            }
+        }
+
+        offerTickerForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const text = offerTickerTextInput.value.trim();
+            offerTickerMessage.textContent = '';
+            try {
+                await set(ref(db, OFFER_TICKER_PATH), {
+                    text,
+                    enabled: offerTickerEnabled,
+                    updatedAt: new Date().toISOString()
+                });
+                offerTickerMessage.style.color = '#087f5b';
+                offerTickerMessage.textContent = text
+                    ? (offerTickerEnabled ? 'অফার বার সেভ হয়েছে।' : 'অফার বার সেভ হয়েছে, তবে এটি Disable আছে।')
+                    : 'অফার লেখা খালি রাখা হয়েছে, তাই বারটি ওয়েবসাইটে দেখা যাবে না।';
+            } catch (error) {
+                console.error('Offer ticker save failed:', error);
+                offerTickerMessage.style.color = '#b42318';
+                offerTickerMessage.textContent = `অফার বার সেভ করা যায়নি: ${error.message}`;
+            }
+        });
+
+        async function setOfferTickerEnabled(enabled) {
+            offerTickerMessage.textContent = '';
+            try {
+                const offerRef = ref(db, OFFER_TICKER_PATH);
+                const snapshot = await get(offerRef);
+                const offer = snapshot.exists() ? snapshot.val() : null;
+                if (!offer || typeof offer.text !== 'string' || !offer.text.trim()) {
+                    offerTickerMessage.style.color = '#b42318';
+                    offerTickerMessage.textContent = 'আগে অফারের লেখা সেভ করুন।';
+                    return;
+                }
+
+                await update(offerRef, {
+                    enabled,
+                    updatedAt: new Date().toISOString()
+                });
+                offerTickerEnabled = enabled;
+                offerTickerMessage.style.color = '#087f5b';
+                offerTickerMessage.textContent = enabled
+                    ? 'অফার বার Enable করা হয়েছে।'
+                    : 'অফার বার Disable করা হয়েছে। লেখাটি সেভ আছে।';
+            } catch (error) {
+                console.error('Offer ticker visibility update failed:', error);
+                offerTickerMessage.style.color = '#b42318';
+                offerTickerMessage.textContent = `অফারের অবস্থা পরিবর্তন করা যায়নি: ${error.message}`;
+            }
+        }
+
+        enableOfferTickerButton.addEventListener('click', () => setOfferTickerEnabled(true));
+        disableOfferTickerButton.addEventListener('click', () => setOfferTickerEnabled(false));
+
+        deleteOfferTickerButton.addEventListener('click', async () => {
+            offerTickerMessage.textContent = '';
+            try {
+                await remove(ref(db, OFFER_TICKER_PATH));
+                offerTickerForm.reset();
+                offerTickerEnabled = true;
+                offerTickerMessage.style.color = '#087f5b';
+                offerTickerMessage.textContent = 'অফার বার মুছে ফেলা হয়েছে।';
+            } catch (error) {
+                console.error('Offer ticker delete failed:', error);
+                offerTickerMessage.style.color = '#b42318';
+                offerTickerMessage.textContent = `অফার বার মুছতে সমস্যা হয়েছে: ${error.message}`;
+            }
+        });
+
+        function formatRecentOrderAdminDate(value) {
+            const timestamp = Number(value);
+            if (!Number.isFinite(timestamp) || timestamp <= 0) return 'তারিখ নেই';
+            return new Date(timestamp).toLocaleString('bn-BD', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric',
+                hour: 'numeric',
+                minute: '2-digit'
+            });
+        }
+
+        function getRecentOrderDateTimeInputValue(value) {
+            const timestamp = Number(value);
+            if (!Number.isFinite(timestamp) || timestamp <= 0) return '';
+            const date = new Date(timestamp);
+            const pad = (part) => String(part).padStart(2, '0');
+            return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+        }
+
+        function resetRecentOrderNotificationForm() {
+            recentOrderNotificationForm.reset();
+            recentOrderNotificationId.value = '';
+            saveRecentOrderNotification.textContent = 'অর্ডার যোগ করুন';
+            cancelRecentOrderEdit.hidden = true;
+        }
+
+        function renderRecentOrderNotificationAdminList() {
+            recentOrderNotificationList.replaceChildren();
+            if (!recentOrderNotifications.length) {
+                recentOrderNotificationList.textContent = 'এখনো কোনো অর্ডার নোটিফিকেশন যোগ করা হয়নি।';
+                return;
+            }
+
+            recentOrderNotifications.forEach((order) => {
+                const card = document.createElement('article');
+                card.className = 'review-admin-item';
+                const heading = document.createElement('strong');
+                heading.textContent = order.name;
+                const location = document.createElement('small');
+                location.textContent = `লোকেশন: ${order.location}`;
+                const date = document.createElement('small');
+                date.textContent = `অর্ডারের সময়: ${formatRecentOrderAdminDate(order.orderAt)}`;
+                const actions = document.createElement('div');
+                actions.className = 'review-admin-actions';
+                const editButton = document.createElement('button');
+                editButton.type = 'button';
+                editButton.textContent = 'সম্পাদনা';
+                editButton.addEventListener('click', () => {
+                    recentOrderNotificationId.value = order.id;
+                    recentOrderCustomerName.value = order.name;
+                    recentOrderCustomerLocation.value = order.location;
+                    recentOrderDateTime.value = getRecentOrderDateTimeInputValue(order.orderAt);
+                    saveRecentOrderNotification.textContent = 'অর্ডার আপডেট করুন';
+                    cancelRecentOrderEdit.hidden = false;
+                    recentOrderNotificationForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                });
+                const deleteButton = document.createElement('button');
+                deleteButton.type = 'button';
+                deleteButton.className = 'delete-review';
+                deleteButton.textContent = 'মুছুন';
+                deleteButton.addEventListener('click', async () => {
+                    if (!window.confirm(`${order.name} এর অর্ডার নোটিফিকেশন মুছে ফেলবেন?`)) return;
+                    deleteButton.disabled = true;
+                    try {
+                        await remove(ref(db, `${RECENT_ORDER_NOTIFICATIONS_PATH}/orders/${order.id}`));
+                        recentOrderNotificationMessage.style.color = '#087f5b';
+                        recentOrderNotificationMessage.textContent = 'অর্ডার নোটিফিকেশন মুছে ফেলা হয়েছে।';
+                    } catch (error) {
+                        console.error('Recent order notification delete failed:', error);
+                        recentOrderNotificationMessage.style.color = '#b42318';
+                        recentOrderNotificationMessage.textContent = `অর্ডার মুছতে সমস্যা হয়েছে: ${error.message}`;
+                    } finally {
+                        deleteButton.disabled = false;
+                    }
+                });
+                actions.append(editButton, deleteButton);
+                card.append(heading, location, date, actions);
+                recentOrderNotificationList.append(card);
+            });
+        }
+
+        function loadRecentOrderNotifications() {
+            if (stopRecentOrderNotificationsListener) return;
+            recentOrderNotificationList.textContent = 'অর্ডার লোড হচ্ছে...';
+            stopRecentOrderNotificationsListener = onValue(ref(db, RECENT_ORDER_NOTIFICATIONS_PATH), (snapshot) => {
+                const settings = snapshot.val() || {};
+                recentOrderNotificationsEnabled = settings.enabled === true;
+                recentOrderNotifications = Object.entries(settings.orders || {})
+                    .filter(([id, order]) => id && order && typeof order.name === 'string' && typeof order.location === 'string' && Number.isFinite(Number(order.orderAt)))
+                    .map(([id, order]) => ({ id, ...order }))
+                    .sort((first, second) => Number(second.orderAt) - Number(first.orderAt));
+                recentOrderNotificationStatus.textContent = recentOrderNotificationsEnabled
+                    ? 'নোটিফিকেশন চালু আছে।'
+                    : 'নোটিফিকেশন বন্ধ আছে। অর্ডারগুলো সেভ থাকবে।';
+                renderRecentOrderNotificationAdminList();
+            }, (error) => {
+                stopRecentOrderNotificationsListener = null;
+                console.error('Recent order notification settings load failed:', error);
+                recentOrderNotificationStatus.style.color = '#b42318';
+                recentOrderNotificationStatus.textContent = `সেটিংস লোড করা যায়নি: ${error.message}`;
+                recentOrderNotificationList.textContent = 'অর্ডার লোড করা যায়নি।';
+            });
+        }
+
+        recentOrderNotificationForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            recentOrderNotificationMessage.textContent = '';
+            const name = recentOrderCustomerName.value.trim();
+            const location = recentOrderCustomerLocation.value.trim();
+            const orderAt = new Date(recentOrderDateTime.value).getTime();
+            if (!name || !location || !Number.isFinite(orderAt)) {
+                recentOrderNotificationMessage.style.color = '#b42318';
+                recentOrderNotificationMessage.textContent = 'নাম, লোকেশন এবং সঠিক তারিখ ও সময় দিন।';
+                return;
+            }
+
+            saveRecentOrderNotification.disabled = true;
+            try {
+                const id = recentOrderNotificationId.value;
+                const existingOrder = recentOrderNotifications.find((order) => order.id === id);
+                const order = {
+                    name,
+                    location,
+                    orderAt,
+                    createdAt: existingOrder?.createdAt || Date.now(),
+                    updatedAt: Date.now()
+                };
+                if (id) {
+                    await update(ref(db, `${RECENT_ORDER_NOTIFICATIONS_PATH}/orders/${id}`), order);
+                } else {
+                    await set(push(ref(db, `${RECENT_ORDER_NOTIFICATIONS_PATH}/orders`)), order);
+                }
+                resetRecentOrderNotificationForm();
+                recentOrderNotificationMessage.style.color = '#087f5b';
+                recentOrderNotificationMessage.textContent = id ? 'অর্ডার নোটিফিকেশন আপডেট হয়েছে।' : 'অর্ডার নোটিফিকেশন যোগ হয়েছে।';
+            } catch (error) {
+                console.error('Recent order notification save failed:', error);
+                recentOrderNotificationMessage.style.color = '#b42318';
+                recentOrderNotificationMessage.textContent = `অর্ডার সেভ করা যায়নি: ${error.message}`;
+            } finally {
+                saveRecentOrderNotification.disabled = false;
+            }
+        });
+
+        cancelRecentOrderEdit.addEventListener('click', resetRecentOrderNotificationForm);
+
+        async function setRecentOrderNotificationsEnabled(enabled) {
+            recentOrderNotificationMessage.textContent = '';
+            try {
+                await update(ref(db, RECENT_ORDER_NOTIFICATIONS_PATH), { enabled, updatedAt: Date.now() });
+                recentOrderNotificationMessage.style.color = '#087f5b';
+                recentOrderNotificationMessage.textContent = enabled
+                    ? 'রিসেন্ট অর্ডার নোটিফিকেশন Enable করা হয়েছে।'
+                    : 'রিসেন্ট অর্ডার নোটিফিকেশন Disable করা হয়েছে।';
+            } catch (error) {
+                console.error('Recent order notification toggle failed:', error);
+                recentOrderNotificationMessage.style.color = '#b42318';
+                recentOrderNotificationMessage.textContent = `অবস্থা পরিবর্তন করা যায়নি: ${error.message}`;
+            }
+        }
+
+        document.getElementById('enableRecentOrderNotifications').addEventListener('click', () => setRecentOrderNotificationsEnabled(true));
+        document.getElementById('disableRecentOrderNotifications').addEventListener('click', () => setRecentOrderNotificationsEnabled(false));
 
         function getAdminReviews(snapshot) {
             const reviews = [];
@@ -1113,8 +1681,11 @@
         // Check if admin session is already active
         if(sessionStorage.getItem("isAdminLoggedIn") === "true") {
             adminLoginModal.style.display = "none";
+            loadOfferTickerSettings();
+            loadRecentOrderNotifications();
             renderServiceImageSettings();
             loadReviewManagement();
+            loadFacebookReviewScreenshots();
             loadAdminOrders();
             loadBannerPreview();
         }
@@ -1131,8 +1702,11 @@
                 sessionStorage.setItem("isAdminLoggedIn", "true");
                 adminLoginModal.style.display = "none";
                 adminPasswordInput.value = "";
+                loadOfferTickerSettings();
+                loadRecentOrderNotifications();
                 renderServiceImageSettings();
                 loadReviewManagement();
+                loadFacebookReviewScreenshots();
                 loadAdminOrders();
                 loadBannerPreview();
             } else {
@@ -1357,6 +1931,18 @@
                 'অফার/কমিশন ট্যাগ (যেমন: ৳৫০ ক্যাশব্যাক)': 'Custom offer/commission tag (e.g. ৳50 cashback)',
                 'গ্রাহক রিভিউ ও অর্ডার পরিসংখ্যান পরিচালনা': 'Manage Customer Reviews and Order Statistics',
                 'রিভিউ যোগ করুন, সম্পাদনা বা মুছুন। সম্পন্ন অর্ডারের প্রদর্শিত সংখ্যা এখানে বদলান; এটি বুকিং রেকর্ড পরিবর্তন করে না।': 'Add, edit, or delete reviews. Change the displayed completed-order count here; this does not change booking records.',
+                'ফেসবুক চ্যাট রিভিউ স্ক্রিনশট': 'Facebook Chat Review Screenshots',
+                'সর্বোচ্চ ৫টি স্ক্রিনশট আপলোড করুন। প্রতিটি ছবির নিচ থেকে সেটি বদলাতে, ওয়েবসাইটে Enable/Disable করতে বা মুছতে পারবেন। ওয়েবসাইটে একবারে একটি করে ছবি স্লাইড হবে।': 'Upload up to 5 screenshots. Replace, enable/disable, or delete each below. One screenshot is shown at a time on the website.',
+                'স্ক্রিনশট আপলোড করুন': 'Upload Screenshots',
+                'স্ক্রিনশট লোড হচ্ছে...': 'Loading screenshots...',
+                'এখনো কোনো স্ক্রিনশট আপলোড করা হয়নি।': 'No screenshots have been uploaded yet.',
+                'ছবি পরিবর্তন করুন': 'Replace Image',
+                'স্ক্রিনশট মুছুন': 'Delete Screenshot',
+                'ওয়েবসাইটে বন্ধ আছে': 'Hidden on website',
+                'ওয়েবসাইটে চালু আছে': 'Visible on website',
+                'স্ক্রিনশটটি আবার ওয়েবসাইটে দেখানো হবে।': 'The screenshot will be visible on the website again.',
+                'স্ক্রিনশটটি লুকানো হয়েছে; মুছে ফেলা হয়নি।': 'The screenshot is hidden, not deleted.',
+                'স্ক্রিনশটের অবস্থা পরিবর্তন করা যায়নি:': 'Could not change screenshot visibility:',
                 'যেমন: ৫০+ সফল অর্ডার': 'e.g. 50+ successful orders',
                 'সম্পন্ন অর্ডারের প্রদর্শিত সংখ্যা': 'Displayed completed-order count',
                 'অর্ডার সংখ্যা সেভ': 'Save Order Count',
@@ -1376,6 +1962,21 @@
                 'পেমেন্ট মাধ্যম:': 'Payment method:', 'মার্চেন্ট/রিসিভ করার নম্বর:': 'Merchant/receiving number:', 'সেট করুন ও কনফার্ম করুন': 'Set and Confirm',
                 'ইউজার সাইটে ফিরে যান': 'Return to User Site', 'পেমেন্ট ও টেকনিশিয়ান নির্ধারিত': 'Payment and provider assigned', 'সব সেবা': 'All Services',
                 'অ্যাডমিন প্যানেল': 'Admin Panel', 'লগ আউট': 'Log out',
+                'হোমপেজের চলমান অফার বার': 'Homepage Scrolling Offer Bar',
+                'লেখাটি সেভ করলে হোমপেজে সার্ভিস পরিচিতির ঠিক উপরে ডান থেকে বামে চলবে। Enable করলে দেখাবে, Disable করলে লেখাটি না মুছে শুধু লুকানো থাকবে।': 'Once saved, this text scrolls right to left just above the homepage service introduction. Enable shows it; Disable hides it without deleting the text.',
+                'অফারের লেখা লিখুন': 'Enter the offer text',
+                'চলমান অফারের লেখা': 'Scrolling offer text',
+                'অফার সেভ করুন': 'Save Offer',
+                'অফার মুছুন': 'Delete Offer',
+                'Enable': 'Enable',
+                'Disable': 'Disable',
+                'অফার বার সেভ হয়েছে।': 'Offer bar saved.',
+                'অফার বার সেভ হয়েছে, তবে এটি Disable আছে।': 'Offer bar saved, but it is disabled.',
+                'অফার লেখা খালি রাখা হয়েছে, তাই বারটি ওয়েবসাইটে দেখা যাবে না।': 'The offer text is empty, so the bar will not appear on the website.',
+                'অফার বার মুছে ফেলা হয়েছে।': 'Offer bar deleted.',
+                'আগে অফারের লেখা সেভ করুন।': 'Save the offer text first.',
+                'অফার বার Enable করা হয়েছে।': 'Offer bar enabled.',
+                'অফার বার Disable করা হয়েছে। লেখাটি সেভ আছে।': 'Offer bar disabled. The text is still saved.',
                 'আপনার প্রতিদিনের সেবায় আমরা সদা প্রস্তুত (শুধুমাত্র গাজীপুর)।': 'We are always ready to serve you every day (Gazipur only).'
             };
             const reversePairs = Object.fromEntries(Object.entries(pairs).map(([bengali, english]) => [english, bengali]));
