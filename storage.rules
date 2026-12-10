@@ -1,0 +1,25 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /order-images/{uid}/{fileName=**} {
+      allow read: if request.auth != null
+        && (request.auth.uid == uid || request.auth.token.email == 'pushpokonnamony@gmail.com');
+      allow write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    match /facebook-review-screenshots/{fileName=**} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.email == 'pushpokonnamony@gmail.com';
+    }
+
+    match /offer-images/{fileName=**} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.email == 'pushpokonnamony@gmail.com';
+    }
+
+    match /service-images/{fileName=**} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.email == 'pushpokonnamony@gmail.com';
+    }
+  }
+}

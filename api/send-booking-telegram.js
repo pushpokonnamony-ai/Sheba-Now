@@ -48,28 +48,47 @@ export default async function handler(req, res) {
       });
     }
 
-    const booking = req.body || {};
+    const notification = req.body || {};
+    const notificationType = notification.type || 'booking';
+    if (!['booking', 'account'].includes(notificationType)) {
+      return res.status(400).json({ error: 'Unsupported Telegram notification type.' });
+    }
+
+    if (notificationType === 'account' &&
+        ['name', 'email', 'phone'].some((field) => typeof notification[field] !== 'string' || !notification[field].trim())) {
+      return res.status(400).json({ error: 'Name, email, and phone are required for account notifications.' });
+    }
+
+    const booking = notification;
     const locationUrl = getGoogleMapsUrl(booking.location);
     const locationLabel = booking.location?.fullAddress
       ? `${escapeTelegramText(booking.location.fullAddress)}${locationUrl ? ` - <a href="${escapeTelegramText(locationUrl)}">View on Map</a>` : ''}`
       : locationUrl
         ? `<a href="${escapeTelegramText(locationUrl)}">View on Map</a>`
         : '';
-    const text = [
-      '📢 <b>নতুন বুকিং এসেছে</b>',
-      '',
-      `🆔 <b>অর্ডার আইডি:</b> ${escapeTelegramText(booking.orderId)}`,
-      `🛠️ <b>সেবা:</b> ${escapeTelegramText(booking.service)}`,
-      `👤 <b>নাম:</b> ${escapeTelegramText(booking.name)}`,
-      `📞 <b>ফোন:</b> ${escapeTelegramText(booking.phone)}`,
-      `📍 <b>ঠিকানা:</b> ${escapeTelegramText(booking.address)}`,
-      `📝 <b>বিস্তারিত:</b> ${escapeTelegramText(booking.description)}`,
-      `📅 <b>তারিখ:</b> ${escapeTelegramText(booking.date)}`,
-      `📧 <b>ইমেইল:</b> ${escapeTelegramText(booking.email || 'দেওয়া হয়নি')}`,
-      locationLabel
-        ? `🗺️ <b>লোকেশন:</b> ${locationLabel}`
-        : ''
-    ].filter(Boolean).join('\n');
+    const text = notificationType === 'account'
+      ? [
+        '👤 <b>নতুন ইউজার অ্যাকাউন্ট তৈরি হয়েছে</b>',
+        '',
+        `👤 <b>নাম:</b> ${escapeTelegramText(notification.name)}`,
+        `📧 <b>ইমেইল:</b> ${escapeTelegramText(notification.email)}`,
+        `📞 <b>মোবাইল:</b> ${escapeTelegramText(notification.phone)}`
+      ].join('\n')
+      : [
+        '📢 <b>নতুন বুকিং এসেছে</b>',
+        '',
+        `🆔 <b>অর্ডার আইডি:</b> ${escapeTelegramText(booking.orderId)}`,
+        `🛠️ <b>সেবা:</b> ${escapeTelegramText(booking.service)}`,
+        `👤 <b>নাম:</b> ${escapeTelegramText(booking.name)}`,
+        `📞 <b>ফোন:</b> ${escapeTelegramText(booking.phone)}`,
+        `📍 <b>ঠিকানা:</b> ${escapeTelegramText(booking.address)}`,
+        `📝 <b>বিস্তারিত:</b> ${escapeTelegramText(booking.description)}`,
+        `📅 <b>তারিখ:</b> ${escapeTelegramText(booking.date)}`,
+        `📧 <b>ইমেইল:</b> ${escapeTelegramText(booking.email || 'দেওয়া হয়নি')}`,
+        locationLabel
+          ? `🗺️ <b>লোকেশন:</b> ${locationLabel}`
+          : ''
+      ].filter(Boolean).join('\n');
 
     let telegramResponse;
     let telegramResult;
@@ -102,13 +121,13 @@ export default async function handler(req, res) {
 
     if (!telegramResponse.ok || telegramResult.ok !== true) {
       const details = telegramResult.description || 'Unknown Telegram API error.';
-      console.error('Telegram API rejected booking notification:', {
+      console.error('Telegram API rejected notification:', {
         httpStatus: telegramResponse.status,
         errorCode: telegramResult.error_code || null,
         description: details
       });
       return res.status(502).json({
-        error: 'Telegram API rejected the booking notification.',
+        error: 'Telegram API rejected the notification.',
         details,
         telegramErrorCode: telegramResult.error_code || null,
         telegramHttpStatus: telegramResponse.status
@@ -117,7 +136,7 @@ export default async function handler(req, res) {
 
     return res.status(200).json({ success: true });
   } catch (error) {
-    console.error('Booking notification failed:', error);
-    return res.status(400).json({ message: 'Invalid booking notification request.' });
+    console.error('Telegram notification failed:', error);
+    return res.status(400).json({ message: 'Invalid Telegram notification request.' });
   }
 }

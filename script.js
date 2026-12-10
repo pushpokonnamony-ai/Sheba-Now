@@ -1,7 +1,6 @@
 ﻿const STORAGE_KEYS = {
   settings: 'shebaNowSettings',
-  orders: 'shebaNowOrders',
-  adminPassword: 'shebaNowAdminPassword'
+  orders: 'shebaNowOrders'
 };
 
 const DEFAULT_SETTINGS = {
@@ -48,14 +47,6 @@ function getOrders() {
 
 function saveOrders(orders) {
   localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders));
-}
-
-function getAdminPassword() {
-  return localStorage.getItem(STORAGE_KEYS.adminPassword) || '1234';
-}
-
-function setAdminPassword(newPass) {
-  localStorage.setItem(STORAGE_KEYS.adminPassword, newPass);
 }
 
 function createOrderId() {
@@ -106,44 +97,6 @@ function renderUserOrders() {
 
   document.querySelectorAll('[data-action="pay"]').forEach((button) => {
     button.addEventListener('click', () => openPaymentModal(button.dataset.orderId));
-  });
-}
-
-function renderAdminOrders() {
-  const adminTableBody = document.getElementById('adminOrderTableBody');
-  if (!adminTableBody) return;
-
-  const orders = getOrders().slice().reverse();
-  if (!orders.length) {
-    adminTableBody.innerHTML = '<tr><td colspan="6" class="empty-state">কোনো অর্ডার নেই।</td></tr>';
-    return;
-  }
-
-  adminTableBody.innerHTML = orders.map((order) => {
-    const paymentInfo = order.paymentInfo
-      ? `<strong>মাধ্যম:</strong> ${order.paymentInfo.method}<br><strong>নম্বর:</strong> ${order.paymentInfo.senderPhone}<br><strong>TrxID:</strong> ${order.paymentInfo.trxId}`
-      : `<strong>ফি:</strong> ৳${order.serviceFee || getSettings().serviceFee}<br><span class="muted">পেমেন্টের অপেক্ষায়</span>`;
-
-    const confirmButton = order.status === 'Pending Confirmation'
-      ? `<button class="btn-primary small-btn" data-confirm-order="${order.id}" type="button">Confirm Payment</button>`
-      : '';
-
-    const statusClass = order.status === 'Payment Confirmed. Technician er opekhay' ? 'success' : 'warning';
-
-    return `
-      <tr>
-        <td><strong>${order.id}</strong><br>${order.bookingDate}</td>
-        <td><strong>${order.customerName}</strong><br>${order.phone}</td>
-        <td><strong>${order.service}</strong><br>${order.problem}</td>
-        <td>${paymentInfo}</td>
-        <td><span class="status-badge ${statusClass}">${order.status || 'Awaiting Payment'}</span></td>
-        <td>${confirmButton}</td>
-      </tr>
-    `;
-  }).join('');
-
-  document.querySelectorAll('[data-confirm-order]').forEach((button) => {
-    button.addEventListener('click', () => confirmOrder(button.dataset.confirmOrder));
   });
 }
 
@@ -214,7 +167,6 @@ function createBooking(orderData) {
   orders.push(newOrder);
   saveOrders(orders);
   renderUserOrders();
-  renderAdminOrders();
   return newOrder;
 }
 
@@ -255,20 +207,7 @@ function submitPayment() {
   hideModal('paymentModal');
   document.getElementById('userPaymentForm').reset();
   renderUserOrders();
-  renderAdminOrders();
   showNotification('পেমেন্ট তথ্য সাবমিট হয়েছে। অ্যাডমিন কনফার্ম করার অপেক্ষায় আছে।');
-}
-
-function confirmOrder(orderId) {
-  const orders = getOrders();
-  const order = orders.find((item) => item.id === orderId);
-  if (!order) return;
-
-  order.status = 'Payment Confirmed. Technician er opekhay';
-  saveOrders(orders);
-  renderUserOrders();
-  renderAdminOrders();
-  showNotification('পেমেন্ট কনফার্ম করা হয়েছে।');
 }
 
 function initializeUserPage() {
@@ -373,116 +312,9 @@ function initializeUserPage() {
   renderPaymentOptions();
 }
 
-function initializeAdminPage() {
-  const adminLoginBox = document.getElementById('adminLoginBox');
-  const adminDashboard = document.getElementById('adminDashboard');
-  const adminLoginForm = document.getElementById('adminLoginForm');
-  const settingsForm = document.getElementById('settingsForm');
-  const changePassForm = document.getElementById('changePassForm');
-  const adminPasswordModal = document.getElementById('adminPasswordModal');
-  const logoutAdminBtn = document.getElementById('logoutAdminBtn');
-  const openSettingsBtn = document.getElementById('openSettingsBtn');
-
-  if (!adminLoginForm) return;
-
-  const syncAdminSettings = () => {
-    const settings = getSettings();
-    document.getElementById('serviceFeeInput').value = settings.serviceFee;
-    document.getElementById('paymentMethodInput').value = settings.paymentMethod;
-    document.getElementById('paymentNumberInput').value = settings.paymentNumber;
-    renderAdminOrders();
-  };
-
-  if (sessionStorage.getItem('shebaNowAdminLoggedIn') === 'true') {
-    adminLoginBox.style.display = 'none';
-    adminDashboard.style.display = 'block';
-    syncAdminSettings();
-  }
-
-  adminLoginForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const userName = document.getElementById('adminUser').value.trim();
-    const pass = document.getElementById('adminPass').value.trim();
-
-    if (userName === 'admin' && pass === getAdminPassword()) {
-      sessionStorage.setItem('shebaNowAdminLoggedIn', 'true');
-      adminLoginBox.style.display = 'none';
-      adminDashboard.style.display = 'block';
-      syncAdminSettings();
-    } else {
-      showNotification('ভুল ইউজারনেম বা পাসওয়ার্ড!');
-    }
-  });
-
-  openSettingsBtn.addEventListener('click', () => {
-    adminPasswordModal.style.display = 'flex';
-  });
-
-  document.querySelectorAll('[data-close]').forEach((button) => {
-    button.addEventListener('click', () => hideModal(button.dataset.close));
-  });
-
-  changePassForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const currentPass = document.getElementById('currentPassInput').value.trim();
-    const newPass = document.getElementById('newPassInput').value.trim();
-
-    if (currentPass !== getAdminPassword()) {
-      showNotification('বর্তমান পাসওয়ার্ড সঠিক নয়।');
-      return;
-    }
-
-    if (!newPass || newPass.length < 4) {
-      showNotification('নতুন পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের হতে হবে।');
-      return;
-    }
-
-    setAdminPassword(newPass);
-    showNotification('পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে।');
-    hideModal('adminPasswordModal');
-    changePassForm.reset();
-  });
-
-  settingsForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const fee = Number(document.getElementById('serviceFeeInput').value);
-    const method = document.getElementById('paymentMethodInput').value;
-    const number = document.getElementById('paymentNumberInput').value.trim();
-
-    if (!fee || fee < 0) {
-      showNotification('সার্ভিস ফি সঠিকভাবে লিখুন।');
-      return;
-    }
-
-    const settings = getSettings();
-    settings.serviceFee = fee;
-    settings.paymentMethod = method;
-    settings.paymentNumber = number;
-    saveSettings(settings);
-
-    showNotification('পেমেন্ট সেটিংস সফলভাবে আপডেট হয়েছে।');
-    renderAdminOrders();
-    renderUserOrders();
-  });
-
-  logoutAdminBtn.addEventListener('click', () => {
-    sessionStorage.removeItem('shebaNowAdminLoggedIn');
-    window.location.href = 'index.html';
-  });
-
-  window.addEventListener('click', (event) => {
-    if (event.target === adminPasswordModal) {
-      hideModal('adminPasswordModal');
-    }
-  });
-
-  renderAdminOrders();
-}
-
 document.addEventListener('DOMContentLoaded', () => {
   if (document.body.dataset.page === 'admin') {
-    initializeAdminPage();
-  } else {
-    initializeUserPage();
+    return;
   }
+  initializeUserPage();
 });

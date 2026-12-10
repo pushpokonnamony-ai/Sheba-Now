@@ -1,0 +1,65 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "siteSettings": {
+      ".read": "auth != null && auth.token.email == 'pushpokonnamony@gmail.com'",
+      ".write": "auth != null && auth.token.email == 'pushpokonnamony@gmail.com'",
+      "offerTicker": {
+        ".read": true
+      },
+      "reviews": {
+        ".read": true
+      },
+      "reviewStats": {
+        ".read": true
+      },
+      "facebookReviewScreenshots": {
+        ".read": true
+      },
+      "serviceImages": {
+        ".read": true
+      },
+      "serviceOffers": {
+        ".read": true
+      },
+      "banner": {
+        ".read": true
+      },
+      "bannerImages": {
+        ".read": true
+      },
+      "recentOrderNotifications": {
+        ".read": "auth != null"
+      }
+    },
+    "adminSettings": {
+      ".read": "auth != null && auth.token.email == 'pushpokonnamony@gmail.com'",
+      ".write": "auth != null && auth.token.email == 'pushpokonnamony@gmail.com'"
+    },
+    "orders": {
+      ".indexOn": ["userId"],
+      ".read": "auth != null && (auth.token.email == 'pushpokonnamony@gmail.com' || (query.orderByChild == 'userId' && query.equalTo == auth.uid))",
+      "$orderId": {
+        ".read": "auth != null && (auth.token.email == 'pushpokonnamony@gmail.com' || data.child('userId').val() == auth.uid)",
+        ".write": "auth != null && (auth.token.email == 'pushpokonnamony@gmail.com' || (!data.exists() && newData.child('userId').val() == auth.uid) || (data.child('userId').val() == auth.uid && newData.child('userId').val() == auth.uid && newData.child('status').val() == data.child('status').val() && newData.child('paymentFee').val() == data.child('paymentFee').val() && newData.child('paymentGateway').val() == data.child('paymentGateway').val() && newData.child('receivePhone').val() == data.child('receivePhone').val()))"
+      }
+    },
+    "users": {
+      ".read": "auth != null && auth.token.email == 'pushpokonnamony@gmail.com'",
+      ".write": "auth != null && auth.token.email == 'pushpokonnamony@gmail.com'",
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "notifications": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.email == 'pushpokonnamony@gmail.com'"
+    },
+    "fcmTokens": {
+      ".read": "auth != null && auth.token.email == 'pushpokonnamony@gmail.com'",
+      ".write": "auth != null"
+    }
+  }
+}

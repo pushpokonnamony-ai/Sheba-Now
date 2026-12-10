@@ -183,6 +183,8 @@
 
         .btn-login { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 38px; background: linear-gradient(135deg, #0b9a72, #087f5b); color: white; border: 1px solid rgba(255,255,255,0.2); padding: 9px 12px; border-radius: 12px; cursor: pointer; font-weight: 900; font-size: 14px; white-space: nowrap; box-shadow: 0 7px 16px rgba(8,127,91,0.16), inset 0 1px 0 rgba(255,255,255,0.18); transition: transform 0.2s ease, box-shadow 0.2s ease; }
         .btn-login:hover { transform: translateY(-1px); box-shadow: 0 10px 20px rgba(8,127,91,0.24), inset 0 1px 0 rgba(255,255,255,0.22); }
+        #adminLoginLink { text-decoration: none; }
+        #adminLoginLink[hidden], #mobileAdminLoginLink[hidden] { display: none !important; }
         .nav-control-icon { width: 15px; height: 15px; flex: 0 0 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
         .booking-nav-btn { display: inline-flex; }
         .notification-menu { position: relative; display: none; }
@@ -892,6 +894,7 @@
             .nav-links .location-container, #navAllServices, .booking-nav-btn { display: none !important; }
             .nav-links #loginBtnNav { display: inline-flex; width: 38px; height: 38px; min-height: 38px; padding: 0; border-radius: 12px; }
             .nav-links #loginBtnNav span { display: none; }
+            .nav-links #adminLoginLink { display: none; }
             .nav-links a, .profile-trigger, #userNameDisplay { white-space: nowrap; }
             .notification-bell { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 12px; }
             .profile-trigger { gap: 4px; padding: 5px 7px 5px 5px; font-size: 13px; min-height: 38px; }
@@ -1232,6 +1235,7 @@
                 </div>
             </div>
             <button id="loginBtnNav" class="btn-login"><svg class="nav-control-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.8-3.2 3.2-5 7-5s6.2 1.8 7 5"></path></svg><span>লগইন</span></button>
+            <a href="admin.html" id="adminLoginLink" class="btn-login" hidden>Admin Login</a>
             <div id="userProfile" class="user-profile profile-menu">
                 <button type="button" id="profileTrigger" class="profile-trigger" aria-expanded="false" aria-haspopup="true">
                     <span class="profile-avatar" id="profileAvatar">U</span>
@@ -1240,7 +1244,7 @@
                 </button>
                 <div id="profileDropdown" class="profile-dropdown">
                     <div class="profile-summary"><strong id="profileFullName">Shahanaz Mony</strong><span>ShebaNow account</span></div>
-                    <a href="admin.html" class="en-item">Admin Panel</a>
+                    <a href="admin.html" id="profileAdminPanelLink" class="en-item" hidden>Admin Panel</a>
                     <a href="index.html" id="profileAllServices" class="bn-item">সব সেবা</a>
                     <button type="button" id="profileMyOrders" class="profile-menu-action"><svg class="nav-control-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6z"></path><path d="M9 8h6M9 12h6M9 16h4"></path></svg><span id="profileMyOrdersLabel">আমার বুকিং</span></button>
                     <button type="button" id="languageToggle" class="language-toggle bn-item" aria-label="ভাষা পরিবর্তন">
@@ -1279,6 +1283,7 @@
         <footer class="mobile-menu-footer">
             <button type="button" id="mobileMyOrders" class="mobile-menu-link">আমার বুকিং</button>
             <button type="button" id="mobileLoginBtn" class="mobile-menu-link login-link"><svg class="nav-control-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.8-3.2 3.2-5 7-5s6.2 1.8 7 5"></path></svg><span>লগইন</span></button>
+            <a href="admin.html" id="mobileAdminLoginLink" class="mobile-menu-link login-link" hidden>Admin Login</a>
             <button type="button" id="mobileLogoutBtn" class="mobile-menu-link mobile-menu-logout"><span id="mobileLogoutLabel" class="bn-item">লগ আউট</span></button>
         </footer>
     </aside>
@@ -1723,6 +1728,7 @@
                 <input type="password" id="adminPasswordInput" placeholder="অ্যাডমিন পাসওয়ার্ড লিখুন" required>
                 <button type="submit" class="btn-submit">লগইন করুন</button>
             </form>
+            <p id="adminLoginMessage" role="alert" aria-live="polite"></p>
         </div>
     </div>
 
@@ -1732,7 +1738,7 @@
             <h2>পাসওয়ার্ড পরিবর্তন</h2>
             <form id="adminChangePassForm">
                 <input type="password" id="currentPassInput" placeholder="বর্তমান পাসওয়ার্ড" required>
-                <input type="password" id="newPassInput" placeholder="নতুন পাসওয়ার্ড (কমপক্ষে ৪ সংখ্যা)" required>
+                <input type="password" id="newPassInput" placeholder="নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" minlength="6" required>
                 <button type="submit" class="btn-submit">পাসওয়ার্ড আপডেট করুন</button>
             </form>
         </div>
@@ -2043,9 +2049,10 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInAnonymously, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInAnonymously, signOut, onAuthStateChanged, updateProfile, EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
         import { getDatabase, ref, push, set, get, update, remove, onChildAdded, onValue, query, orderByChild, equalTo, limitToLast } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
         import { getMessaging, getToken, onMessage, isSupported } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging.js";
+        import { ADMIN_EMAIL } from "./admin-config.js";
         import { updateBookingWithNotifications } from "./booking-notifications.js";
 
         const firebaseConfig = {
@@ -3818,6 +3825,10 @@
         const closeAdminLogin = document.getElementById("closeAdminLogin");
         const adminLoginForm = document.getElementById("adminLoginForm");
         const adminPasswordInput = document.getElementById("adminPasswordInput");
+        const adminLoginMessage = document.getElementById("adminLoginMessage");
+        const profileAdminPanelLink = document.getElementById("profileAdminPanelLink");
+        let adminAccessGranted = false;
+        let adminUid = null;
 
         let uploadedImages = { 1: null, 2: null, 3: null, 4: null, 5: null };
         let bookingSubmissionInProgress = false;
@@ -4002,8 +4013,11 @@
         closeAdminLogin.addEventListener("click", () => adminLoginModal.style.display = "none");
         
         backToUserBtn.addEventListener("click", () => {
+            adminAccessGranted = false;
+            adminUid = null;
             adminPanelContainer.style.display = "none";
             userMainView.style.display = "block";
+            document.getElementById("adminOrdersTableBody").replaceChildren();
         });
 
         const adminChangePassModal = document.getElementById("adminChangePassModal");
@@ -4016,41 +4030,46 @@
 
         adminChangePassForm.addEventListener("submit", async (e) => {
             e.preventDefault();
-            const currentPassInput = document.getElementById("currentPassInput").value.trim();
-            const newPassInput = document.getElementById("newPassInput").value.trim();
+            const currentPassInput = document.getElementById("currentPassInput").value;
+            const newPassInput = document.getElementById("newPassInput").value;
+            const user = auth.currentUser;
 
-            const passRef = ref(db, "adminSettings/password");
-            const snapshot = await get(passRef);
-            const savedPassword = snapshot.exists() ? snapshot.val() : "1234";
-
-            if(currentPassInput !== savedPassword) {
-                showNotification("বর্তমান পাসওয়ার্ডটি সঠিক নয়!");
-                return;
+            try {
+                if (!adminAccessGranted || user?.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+                    throw new Error("Admin access denied. Sign in with the authorized admin email.");
+                }
+                await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, currentPassInput));
+                await updatePassword(user, newPassInput);
+                showNotification("অ্যাডমিন অ্যাকাউন্টের পাসওয়ার্ড পরিবর্তন হয়েছে।");
+                adminChangePassModal.style.display = "none";
+                adminChangePassForm.reset();
+            } catch (error) {
+                showNotification(`পাসওয়ার্ড পরিবর্তন করা যায়নি: ${error.message}`);
             }
-
-            await set(passRef, newPassInput);
-            showNotification("অ্যাডমিন পাসওয়ার্ড সফলভাবে পরিবর্তন করা হয়েছে!");
-            adminChangePassModal.style.display = "none";
-            adminChangePassForm.reset();
         });
 
         adminLoginForm.addEventListener("submit", async (e) => {
             e.preventDefault();
-            const enteredPass = adminPasswordInput.value.trim();
+            const user = auth.currentUser;
+            if (user?.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+                adminLoginMessage.textContent = "Admin access denied. Sign in with the authorized admin account first.";
+                showNotification("Admin access denied.");
+                return;
+            }
 
-            const passRef = ref(db, "adminSettings/password");
-            const snapshot = await get(passRef);
-            const savedPassword = snapshot.exists() ? snapshot.val() : "1234";
-
-            if(enteredPass === savedPassword) {
-                sessionStorage.setItem("isAdminLoggedIn", "true");
+            try {
+                await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, adminPasswordInput.value));
+                adminAccessGranted = true;
+                adminUid = user.uid;
                 adminLoginModal.style.display = "none";
+                adminLoginMessage.textContent = "";
                 adminPasswordInput.value = "";
                 userMainView.style.display = "none";
                 adminPanelContainer.style.display = "block";
                 loadAdminOrders();
-            } else {
-                showNotification("ভুল পাসওয়ার্ড!");
+            } catch (error) {
+                console.error("Admin reauthentication failed:", error);
+                showNotification("অ্যাডমিন যাচাই করা যায়নি। পাসওয়ার্ড সঠিক কিনা দেখুন।");
             }
         });
 
@@ -4639,6 +4658,8 @@
         }
 
         const loginBtnNav = document.getElementById("loginBtnNav");
+        const adminLoginLink = document.getElementById("adminLoginLink");
+        const mobileAdminLoginLink = document.getElementById("mobileAdminLoginLink");
         const userProfile = document.getElementById("userProfile");
         const userNameDisplay = document.getElementById("userNameDisplay");
         const profileTrigger = document.getElementById("profileTrigger");
@@ -4774,6 +4795,35 @@
             }
         }
 
+        async function sendNewAccountTelegramNotification(account) {
+            try {
+                const response = await fetch(
+                    new URL("/api/send-booking-telegram", window.location.origin),
+                    {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            type: "account",
+                            name: account.name,
+                            email: account.email,
+                            phone: account.phone
+                        })
+                    }
+                );
+
+                if (!response.ok) {
+                    const errorDetails = await response.text();
+                    console.error(
+                        "New account Telegram notification failed:",
+                        response.status,
+                        errorDetails
+                    );
+                }
+            } catch (error) {
+                console.error("New account Telegram notification request failed:", error);
+            }
+        }
+
         authForm.addEventListener("submit", async (e) => {
             e.preventDefault();
             const email = authEmailInput.value.trim();
@@ -4801,6 +4851,11 @@
                         createdAt: new Date().toISOString()
                     });
                     setAccountDisplayName(name);
+                    void sendNewAccountTelegramNotification({
+                        name,
+                        email,
+                        phone: `+880${mobile}`
+                    });
                     showNotification("সফলভাবে রেজিস্ট্রেশন সম্পন্ন হয়েছে!");
                 } else {
                     await signInWithEmailAndPassword(auth, email, password);
@@ -4877,7 +4932,25 @@
         });
 
         onAuthStateChanged(auth, async (user) => {
+            const authorizedAdmin = user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+            profileAdminPanelLink.hidden = !authorizedAdmin;
+
+            if (adminAccessGranted) {
+                const stillAdmin = Boolean(user && user.uid === adminUid && authorizedAdmin);
+                if (!stillAdmin) {
+                    adminAccessGranted = false;
+                    adminUid = null;
+                    adminPanelContainer.style.display = "none";
+                    userMainView.style.display = "block";
+                    document.getElementById("adminOrdersTableBody").replaceChildren();
+                    adminLoginMessage.textContent = "Admin access denied. Sign in with the authorized admin email.";
+                    showNotification("Admin access denied.");
+                }
+            }
+
             const registeredUser = user && !user.isAnonymous;
+            adminLoginLink.hidden = Boolean(registeredUser);
+            mobileAdminLoginLink.hidden = Boolean(registeredUser);
             updateRecentOrderToastAuth(user);
             mobileBottomAuth.dataset.authState = registeredUser ? "logout" : "login";
             mobileBottomLoginIcon.hidden = Boolean(registeredUser);

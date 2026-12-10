@@ -39,32 +39,61 @@ exports.handler = async (event) => {
     const botToken = process.env.TELEGRAM_BOT_TOKEN;
     const chatId = process.env.TELEGRAM_CHAT_ID;
     if (!botToken || !chatId) {
-      console.error('Telegram notification environment variables are missing.');
-      return { statusCode: 500, body: JSON.stringify({ message: 'Telegram notification is not configured.' }) };
+      const missingVariables = [
+        !botToken && 'TELEGRAM_BOT_TOKEN',
+        !chatId && 'TELEGRAM_CHAT_ID'
+      ].filter(Boolean);
+      console.error('Telegram notification environment variables are missing:', missingVariables);
+      return {
+        statusCode: 500,
+        body: JSON.stringify({
+          message: 'Telegram notification is not configured.',
+          details: `Set the following Netlify environment variable(s): ${missingVariables.join(', ')}.`
+        })
+      };
     }
 
-    const booking = JSON.parse(event.body || '{}');
+    const notification = JSON.parse(event.body || '{}');
+    const notificationType = notification.type || 'booking';
+    if (!['booking', 'account'].includes(notificationType)) {
+      return { statusCode: 400, body: JSON.stringify({ message: 'Unsupported Telegram notification type.' }) };
+    }
+
+    if (notificationType === 'account' &&
+        ['name', 'email', 'phone'].some((field) => typeof notification[field] !== 'string' || !notification[field].trim())) {
+      return { statusCode: 400, body: JSON.stringify({ message: 'Name, email, and phone are required for account notifications.' }) };
+    }
+
+    const booking = notification;
     const locationUrl = getGoogleMapsUrl(booking.location);
     const locationLabel = booking.location?.fullAddress
       ? `${escapeTelegramText(booking.location.fullAddress)}${locationUrl ? ` - <a href="${escapeTelegramText(locationUrl)}">View on Map</a>` : ''}`
       : locationUrl
         ? `<a href="${escapeTelegramText(locationUrl)}">View on Map</a>`
         : '';
-    const text = [
-      '📢 <b>নতুন বুকিং এসেছে</b>',
-      '',
-      `🆔 <b>অর্ডার আইডি:</b> ${escapeTelegramText(booking.orderId)}`,
-      `🛠️ <b>সেবা:</b> ${escapeTelegramText(booking.service)}`,
-      `👤 <b>নাম:</b> ${escapeTelegramText(booking.name)}`,
-      `📞 <b>ফোন:</b> ${escapeTelegramText(booking.phone)}`,
-      `📍 <b>ঠিকানা:</b> ${escapeTelegramText(booking.address)}`,
-      `📝 <b>বিস্তারিত:</b> ${escapeTelegramText(booking.description)}`,
-      `📅 <b>তারিখ:</b> ${escapeTelegramText(booking.date)}`,
-      `📧 <b>ইমেইল:</b> ${escapeTelegramText(booking.email || 'দেওয়া হয়নি')}`,
-      locationLabel
-        ? `🗺️ <b>লোকেশন:</b> ${locationLabel}`
-        : ''
-    ].filter(Boolean).join('\n');
+    const text = notificationType === 'account'
+      ? [
+        '👤 <b>নতুন ইউজার অ্যাকাউন্ট তৈরি হয়েছে</b>',
+        '',
+        `👤 <b>নাম:</b> ${escapeTelegramText(notification.name)}`,
+        `📧 <b>ইমেইল:</b> ${escapeTelegramText(notification.email)}`,
+        `📞 <b>মোবাইল:</b> ${escapeTelegramText(notification.phone)}`
+      ].join('\n')
+      : [
+        '📢 <b>নতুন বুকিং এসেছে</b>',
+        '',
+        `🆔 <b>অর্ডার আইডি:</b> ${escapeTelegramText(booking.orderId)}`,
+        `🛠️ <b>সেবা:</b> ${escapeTelegramText(booking.service)}`,
+        `👤 <b>নাম:</b> ${escapeTelegramText(booking.name)}`,
+        `📞 <b>ফোন:</b> ${escapeTelegramText(booking.phone)}`,
+        `📍 <b>ঠিকানা:</b> ${escapeTelegramText(booking.address)}`,
+        `📝 <b>বিস্তারিত:</b> ${escapeTelegramText(booking.description)}`,
+        `📅 <b>তারিখ:</b> ${escapeTelegramText(booking.date)}`,
+        `📧 <b>ইমেইল:</b> ${escapeTelegramText(booking.email || 'দেওয়া হয়নি')}`,
+        locationLabel
+          ? `🗺️ <b>লোকেশন:</b> ${locationLabel}`
+          : ''
+      ].filter(Boolean).join('\n');
 
     const response = await fetch(`${TELEGRAM_API_BASE}${botToken}/sendMessage`, {
       method: 'POST',
@@ -78,14 +107,14 @@ exports.handler = async (event) => {
 
     const telegramResult = await response.json();
     if (!response.ok || telegramResult.ok !== true) {
-      console.error('Telegram API rejected booking notification:', telegramResult.description || 'Unknown Telegram API error.');
+      console.error('Telegram API rejected notification:', telegramResult.description || 'Unknown Telegram API error.');
       return { statusCode: 502, body: JSON.stringify({ message: 'Telegram notification failed.' }) };
     }
 
-    console.log('Telegram booking notification sent successfully.');
+    console.log('Telegram notification sent successfully.');
     return { statusCode: 200, body: JSON.stringify({ sent: true }) };
   } catch (error) {
-    console.error('Booking notification failed:', error);
-    return { statusCode: 400, body: JSON.stringify({ message: 'Invalid booking notification request.' }) };
+    console.error('Telegram notification failed:', error);
+    return { statusCode: 400, body: JSON.stringify({ message: 'Invalid Telegram notification request.' }) };
   }
 };

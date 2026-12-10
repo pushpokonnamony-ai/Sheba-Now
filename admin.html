@@ -148,11 +148,14 @@
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 1000; }
         .modal-content { background: white; padding: 25px; border-radius: 8px; width: 100%; max-width: 350px; position: relative; }
         
-        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 22px; cursor: pointer; color: #d9534f; font-weight: bold; }
+        .close-btn { position: absolute; top: 15px; right: 20px; padding: 0; border: 0; background: transparent; font-size: 22px; line-height: 1; cursor: pointer; color: #d9534f; font-weight: bold; }
         .close-btn:hover { color: #a94442; }
 
         .modal-content h2 { margin-bottom: 15px; font-size: 20px; color: #008060; }
         .modal-content input, .modal-content select, .modal-content textarea { width: 100%; padding: 10px; margin-bottom: 12px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .admin-password-field { position: relative; }
+        .admin-password-field input { padding-right: 44px; }
+        .admin-password-toggle { position: absolute; top: calc(50% - 6px); right: 8px; transform: translateY(-50%); border: 0; background: transparent; color: #52635e; font-size: 18px; line-height: 1; cursor: pointer; }
         .btn-submit { background: #008060; color: white; border: none; padding: 10px; width: 100%; border-radius: 4px; font-weight: bold; cursor: pointer; }
 
         #adminPanelContainer { max-width: 1300px; margin: 30px auto; padding: 0 20px; flex: 1; width: 100%; }
@@ -300,14 +303,14 @@
 
     <header class="navbar">
         <div class="logo"><span class="brand-green">Sheba</span><span class="brand-red">Now</span> - Admin</div>
-        <div class="profile-menu">
+        <div class="profile-menu" id="adminMenu" style="display: none;">
             <button type="button" class="profile-trigger" id="dashboardMenuToggle" aria-expanded="false" aria-controls="dashboardDropdown">
                 <span class="profile-avatar">A</span>
                 <span>Dashboard</span>
                 <span class="caret">▾</span>
             </button>
             <div class="profile-dropdown" id="dashboardDropdown">
-                <a href="admin.html">Admin Panel</a>
+                <a href="admin.html" id="adminPanelNavLink">Admin Panel</a>
                 <a href="index.html">সব সেবা</a>
                 <button type="button" id="adminLanguageToggle" class="language-toggle"><span class="language-toggle-icon" aria-hidden="true">文</span><span id="adminLanguageToggleLabel">English</span></button>
                 <button type="button" id="adminLogoutBtnFromMenu" class="logout-item">Log out</button>
@@ -316,7 +319,7 @@
     </header>
 
     <!-- Admin Panel View -->
-    <div id="adminPanelContainer">
+    <div id="adminPanelContainer" style="display: none;">
         <div class="admin-header">
             <h2 id="adminBookingHeading" data-language-key="admin-booking-heading">অ্যাডমিন ড্যাশবোর্ড - বুকিং ম্যানেজমেন্ট</h2>
             <div style="display: flex; gap: 10px;">
@@ -464,14 +467,20 @@
         </div>
     </div>
 
-    <!-- Admin Login Modal (Forces login if session is not active) -->
+    <!-- Admin Login Modal -->
     <div id="adminLoginModal" class="modal" style="display: flex;">
         <div class="modal-content">
+            <button type="button" class="close-btn" id="closeAdminLogin" aria-label="বন্ধ করুন">&times;</button>
             <h2>অ্যাডমিন লগইন</h2>
             <form id="adminLoginForm">
-                <input type="password" id="adminPasswordInput" placeholder="অ্যাডমিন পাসওয়ার্ড লিখুন" required>
+                <input type="email" id="adminEmailInput" value="pushpokonnamony@gmail.com" placeholder="অ্যাডমিন ইমেইল" autocomplete="username" required>
+                <div class="admin-password-field">
+                    <input type="password" id="adminPasswordInput" placeholder="অ্যাডমিন পাসওয়ার্ড লিখুন" autocomplete="current-password" required>
+                    <button type="button" class="admin-password-toggle" data-password-target="adminPasswordInput" aria-label="পাসওয়ার্ড দেখান" aria-pressed="false">&#128065;</button>
+                </div>
                 <button type="submit" class="btn-submit">লগইন করুন</button>
             </form>
+            <p id="adminLoginMessage" role="alert" aria-live="polite"></p>
             <p style="text-align: center; margin-top: 10px;"><a href="index.html" style="color: #008060; text-decoration: none; font-size: 13px;">← ইউজার সাইটে ফিরে যান</a></p>
         </div>
     </div>
@@ -482,8 +491,14 @@
             <span class="close-btn" id="closeAdminPassModal">&times;</span>
             <h2>অ্যাডমিন পাসওয়ার্ড পরিবর্তন</h2>
             <form id="adminChangePassForm">
-                <input type="password" id="currentPassInput" placeholder="বর্তমান পাসওয়ার্ড" required>
-                <input type="password" id="newPassInput" placeholder="নতুন পাসওয়ার্ড (কমপক্ষে ৪ সংখ্যা)" required>
+                <div class="admin-password-field">
+                    <input type="password" id="currentPassInput" placeholder="বর্তমান পাসওয়ার্ড" autocomplete="current-password" required>
+                    <button type="button" class="admin-password-toggle" data-password-target="currentPassInput" aria-label="পাসওয়ার্ড দেখান" aria-pressed="false">&#128065;</button>
+                </div>
+                <div class="admin-password-field">
+                    <input type="password" id="newPassInput" placeholder="নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" autocomplete="new-password" minlength="6" required>
+                    <button type="button" class="admin-password-toggle" data-password-target="newPassInput" aria-label="পাসওয়ার্ড দেখান" aria-pressed="false">&#128065;</button>
+                </div>
                 <button type="submit" class="btn-submit">পাসওয়ার্ড আপডেট করুন</button>
             </form>
         </div>
@@ -527,8 +542,10 @@
     <!-- Firebase SDK Scripts -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
         import { getDatabase, ref, push, set, get, update, remove, onValue, query, orderByChild, limitToLast } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
         import { getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
+        import { ADMIN_EMAIL } from "./admin-config.js";
         import { updateBookingWithNotifications } from "./booking-notifications.js";
 
         const firebaseConfig = {
@@ -542,6 +559,7 @@
         };
 
         const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
         const db = getDatabase(app);
         const storage = getStorage(app);
 
@@ -1649,11 +1667,59 @@
         }
 
         const adminLoginModal = document.getElementById("adminLoginModal");
+        const closeAdminLogin = document.getElementById("closeAdminLogin");
         const adminLoginForm = document.getElementById("adminLoginForm");
+        const adminEmailInput = document.getElementById("adminEmailInput");
         const adminPasswordInput = document.getElementById("adminPasswordInput");
+        const adminLoginMessage = document.getElementById("adminLoginMessage");
+        const adminPanelContainer = document.getElementById("adminPanelContainer");
+        const adminMenu = document.getElementById("adminMenu");
         const dashboardMenuToggle = document.getElementById("dashboardMenuToggle");
         const dashboardDropdown = document.getElementById("dashboardDropdown");
         const adminLogoutBtnFromMenu = document.getElementById("adminLogoutBtnFromMenu");
+        let adminAccessGranted = false;
+
+        closeAdminLogin.addEventListener("click", () => {
+            window.location.href = "index.html";
+        });
+
+        document.querySelectorAll("[data-password-target]").forEach((toggleButton) => {
+            toggleButton.addEventListener("click", () => {
+                const passwordInput = document.getElementById(toggleButton.dataset.passwordTarget);
+                if (!passwordInput) return;
+
+                const isVisible = passwordInput.type === "text";
+                passwordInput.type = isVisible ? "password" : "text";
+                toggleButton.setAttribute("aria-pressed", String(!isVisible));
+                toggleButton.setAttribute("aria-label", isVisible ? "পাসওয়ার্ড দেখান" : "পাসওয়ার্ড লুকান");
+            });
+        });
+
+        function showAdminDashboard() {
+            adminLoginModal.style.display = "none";
+            adminMenu.style.display = "block";
+            adminPanelContainer.style.display = "block";
+            loadOfferTickerSettings();
+            loadRecentOrderNotifications();
+            renderServiceImageSettings();
+            loadReviewManagement();
+            loadFacebookReviewScreenshots();
+            loadAdminOrders();
+            loadBannerPreview();
+        }
+
+        onAuthStateChanged(auth, (user) => {
+            if (adminAccessGranted) {
+                if (user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+                    return;
+                }
+                adminAccessGranted = false;
+                adminMenu.style.display = "none";
+                adminPanelContainer.style.display = "none";
+                adminLoginModal.style.display = "flex";
+                adminLoginMessage.textContent = "Admin access denied. Sign in with the authorized admin email.";
+            }
+        });
 
         if (dashboardMenuToggle && dashboardDropdown) {
             dashboardMenuToggle.addEventListener("click", () => {
@@ -1671,46 +1737,49 @@
         }
 
         if (adminLogoutBtnFromMenu) {
-            adminLogoutBtnFromMenu.addEventListener("click", () => {
-                sessionStorage.removeItem("isAdminLoggedIn");
-                sessionStorage.removeItem("shebaNowAdminLoggedIn");
-                window.location.href = "index.html";
+            adminLogoutBtnFromMenu.addEventListener("click", async () => {
+                try {
+                    await signOut(auth);
+                    window.location.href = "index.html";
+                } catch (error) {
+                    showNotification(`লগআউট করা যায়নি: ${error.message}`);
+                }
             });
-        }
-
-        // Check if admin session is already active
-        if(sessionStorage.getItem("isAdminLoggedIn") === "true") {
-            adminLoginModal.style.display = "none";
-            loadOfferTickerSettings();
-            loadRecentOrderNotifications();
-            renderServiceImageSettings();
-            loadReviewManagement();
-            loadFacebookReviewScreenshots();
-            loadAdminOrders();
-            loadBannerPreview();
         }
 
         adminLoginForm.addEventListener("submit", async (e) => {
             e.preventDefault();
-            const enteredPass = adminPasswordInput.value.trim();
+            adminLoginMessage.textContent = "";
+            const email = adminEmailInput.value.trim();
+            const password = adminPasswordInput.value;
 
-            const passRef = ref(db, "adminSettings/password");
-            const snapshot = await get(passRef);
-            const savedPassword = snapshot.exists() ? snapshot.val() : "1234";
+            if (email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+                adminLoginMessage.textContent = "Admin access denied. This email is not authorized.";
+                return;
+            }
 
-            if(enteredPass === savedPassword) {
-                sessionStorage.setItem("isAdminLoggedIn", "true");
-                adminLoginModal.style.display = "none";
+            try {
+                const currentUser = auth.currentUser;
+                let user;
+                if (currentUser?.email?.toLowerCase() === email.toLowerCase()) {
+                    await reauthenticateWithCredential(currentUser, EmailAuthProvider.credential(email, password));
+                    user = currentUser;
+                } else {
+                    user = (await signInWithEmailAndPassword(auth, email, password)).user;
+                }
+
+                if (user.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+                    await signOut(auth);
+                    adminLoginMessage.textContent = "Admin access denied. This Firebase account is not authorized.";
+                    return;
+                }
+
                 adminPasswordInput.value = "";
-                loadOfferTickerSettings();
-                loadRecentOrderNotifications();
-                renderServiceImageSettings();
-                loadReviewManagement();
-                loadFacebookReviewScreenshots();
-                loadAdminOrders();
-                loadBannerPreview();
-            } else {
-                showNotification("ভুল পাসওয়ার্ড!");
+                adminAccessGranted = true;
+                showAdminDashboard();
+            } catch (error) {
+                console.error("Admin sign-in failed:", error);
+                adminLoginMessage.textContent = "লগইন করা যায়নি। ইমেইল ও পাসওয়ার্ড যাচাই করুন, তারপর আবার চেষ্টা করুন।";
             }
         });
 
@@ -1725,22 +1794,22 @@
 
         adminChangePassForm.addEventListener("submit", async (e) => {
             e.preventDefault();
-            const currentPassInput = document.getElementById("currentPassInput").value.trim();
-            const newPassInput = document.getElementById("newPassInput").value.trim();
+            const currentPassInput = document.getElementById("currentPassInput").value;
+            const newPassInput = document.getElementById("newPassInput").value;
+            const user = auth.currentUser;
 
-            const passRef = ref(db, "adminSettings/password");
-            const snapshot = await get(passRef);
-            const savedPassword = snapshot.exists() ? snapshot.val() : "1234";
-
-            if(currentPassInput !== savedPassword) {
-                showNotification("বর্তমান পাসওয়ার্ডটি সঠিক নয়!");
-                return;
+            try {
+                if (user?.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+                    throw new Error("Admin access denied. Sign in with the authorized admin email.");
+                }
+                await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, currentPassInput));
+                await updatePassword(user, newPassInput);
+                showNotification("অ্যাডমিন অ্যাকাউন্টের পাসওয়ার্ড পরিবর্তন হয়েছে।");
+                adminChangePassModal.style.display = "none";
+                adminChangePassForm.reset();
+            } catch (error) {
+                showNotification(`পাসওয়ার্ড পরিবর্তন করা যায়নি: ${error.message}`);
             }
-
-            await set(passRef, newPassInput);
-            showNotification("অ্যাডমিন পাসওয়ার্ড সফলভাবে পরিবর্তন করা হয়েছে এবং সব ডিভাইসের জন্য আপডেট হয়েছে!");
-            adminChangePassModal.style.display = "none";
-            adminChangePassForm.reset();
         });
 
         // Admin Set Price Modal
