@@ -28,14 +28,35 @@ function getGoogleMapsUrl(location) {
   return '';
 }
 
+function parseNotificationBody(body) {
+  const rawBody = typeof Buffer !== 'undefined' && Buffer.isBuffer(body)
+    ? body.toString('utf8')
+    : body;
+  const notification = typeof rawBody === 'string'
+    ? JSON.parse(rawBody)
+    : rawBody;
+
+  if (!notification || typeof notification !== 'object' || Array.isArray(notification)) {
+    throw new Error('The request body must be a JSON object.');
+  }
+
+  return notification;
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ message: 'Method not allowed.' });
   }
 
+  let botToken = '';
+  let chatId = '';
+  let failureStage = 'request body';
   try {
-    const botToken = process.env.TELEGRAM_BOT_TOKEN;
-    const chatId = process.env.TELEGRAM_CHAT_ID;
+    const notification = parseNotificationBody(req.body);
+
+    failureStage = 'Telegram configuration';
+    botToken = process.env.TELEGRAM_BOT_TOKEN;
+    chatId = process.env.TELEGRAM_CHAT_ID;
     if (!botToken || !chatId) {
       const missingVariables = [
         !botToken && 'TELEGRAM_BOT_TOKEN',
@@ -48,7 +69,7 @@ export default async function handler(req, res) {
       });
     }
 
-    const notification = req.body || {};
+    failureStage = 'notification validation';
     const notificationType = notification.type || 'booking';
     if (!['booking', 'account'].includes(notificationType)) {
       return res.status(400).json({ error: 'Unsupported Telegram notification type.' });
@@ -59,6 +80,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Name, email, and phone are required for account notifications.' });
     }
 
+    failureStage = 'message formatting';
     const booking = notification;
     const locationUrl = getGoogleMapsUrl(booking.location);
     const locationLabel = booking.location?.fullAddress
@@ -93,6 +115,7 @@ export default async function handler(req, res) {
     let telegramResponse;
     let telegramResult;
     try {
+      failureStage = 'sending Telegram message';
       telegramResponse = await fetch(
         `https://api.telegram.org/bot${botToken}/sendMessage`,
         {
@@ -136,7 +159,15 @@ export default async function handler(req, res) {
 
     return res.status(200).json({ success: true });
   } catch (error) {
-    console.error('Telegram notification failed:', error);
-    return res.status(400).json({ message: 'Invalid Telegram notification request.' });
+    const details = error instanceof Error ? error.message : 'Unknown error.';
+    const safeDetails = [botToken, chatId]
+      .filter(Boolean)
+      .reduce((message, secret) => message.split(secret).join('[redacted]'), details);
+    console.error('Telegram notification failed:', { stage: failureStage, error });
+    return res.status(500).json({
+      message: 'Telegram notification failed.',
+      stage: failureStage,
+      details: safeDetails
+    });
   }
 }
